@@ -1,11 +1,11 @@
 {
 	"schema": "pi.deps.exposure-reference.v1",
-	"capturedAt": "2026-12-22T13:14:33.036Z",
-	"captureHead": "89ed195e6393f633a556ed19efc2d0a660d3df0a",
+	"capturedAt": "2026-12-22T14:59:37.103Z",
+	"captureHead": "0cc70bb291b41969dffd8cfaa7702460824a4b38",
 	"stagedInputProvenance": {
 		"schema": "pi.deps.staged-inputs.v1",
 		"mode": "staged",
-		"baseHead": "89ed195e6393f633a556ed19efc2d0a660d3df0a",
+		"baseHead": "0cc70bb291b41969dffd8cfaa7702460824a4b38",
 		"objectFormat": "sha1",
 		"pathspecs": [
 			".cargo/config",
@@ -50,7 +50,7 @@
 			{
 				"path": "Cargo.lock",
 				"mode": "100644",
-				"blob": "a32945703be29f7dac3f4e9e96da980e5da4c1e1"
+				"blob": "21c86198be3823f10a19cc1ad9ec8aa3992d7ffc"
 			},
 			{
 				"path": "Cargo.toml",
@@ -65,27 +65,27 @@
 			{
 				"path": "crates/pi-agent/Cargo.toml",
 				"mode": "100644",
-				"blob": "7a7a5b4ceff032bca3b6aa4192719fb29b808053"
+				"blob": "598965d79eb3240f2feeb4130c84b10b84753905"
 			},
 			{
 				"path": "crates/pi-ai/Cargo.toml",
 				"mode": "100644",
-				"blob": "69397855ac69f6518cd52985daead74965033100"
+				"blob": "69d6ba3016fdbdcd896184e966281770c1692f40"
 			},
 			{
 				"path": "crates/pi-ext/Cargo.toml",
 				"mode": "100644",
-				"blob": "15c5a0358f4fe5926645c2b2ead457d1ae63cd0b"
+				"blob": "71776315c5b4c1a12d7751ea8f7ed9d4726ea7a8"
 			},
 			{
 				"path": "crates/pi-tui/Cargo.toml",
 				"mode": "100644",
-				"blob": "98c6be39627e25d15ac6bd96968213e28399581b"
+				"blob": "bf724e91a64b85617db02634f6f1cdfb7be1c280"
 			},
 			{
 				"path": "crates/pi/Cargo.toml",
 				"mode": "100644",
-				"blob": "2cfeb5e6d5d97395b586b0cb17c729fbddf7ff6a"
+				"blob": "be90f90d88f52a1e92a84d8523c899d54375d3c6"
 			},
 			{
 				"path": "package.json",
@@ -565,8 +565,8 @@
 		]
 	},
 	"metafile": {
-		"projectionPath": "metafile-projection.cb3145749a006b17ea5df040022b9bb6b137198707b3045091614e1b7ea0c863.json",
-		"sha256": "cb3145749a006b17ea5df040022b9bb6b137198707b3045091614e1b7ea0c863",
+		"projectionPath": "metafile-projection.293d7b111c8b547124ced9b16ed34f7671a4499f83085f265e84af98f5052f69.json",
+		"sha256": "293d7b111c8b547124ced9b16ed34f7671a4499f83085f265e84af98f5052f69",
 		"entry": "./src/main.ts",
 		"hostDirRel": "packages/extension-host",
 		"argv": [
@@ -579,14 +579,14 @@
 			"--target",
 			"bun-linux-x64-baseline",
 			"--outfile",
-			"/tmp/exposure-capture-TEspmK/pi-extension-host",
-			"--metafile=/tmp/exposure-capture-TEspmK/metafile.json"
+			"/tmp/exposure-capture-MgX1YN/pi-extension-host",
+			"--metafile=/tmp/exposure-capture-MgX1YN/metafile.json"
 		],
-		"metafileSha256": "90229d8259a8f41809b80b1cf5fbcb9a78a4349a538d7ee0991c1974fb25fc14"
+		"metafileSha256": "bcaf254dbecf684590048eb9d8ba8361aed83fe0a52caeeb968e3bb5a9208f41"
 	},
 	"cargo": {
-		"projectionPath": "cargo-graph-projection.bb5cf5659db2aec137d16f02d4f6d1057e892e8c5bd5ce50776b478f354e7629.json",
-		"sha256": "bb5cf5659db2aec137d16f02d4f6d1057e892e8c5bd5ce50776b478f354e7629",
+		"projectionPath": "cargo-graph-projection.d1a0b959e6890d1647c9cd2ed144cb298c435441345e42dbd515f7bf05a2d970.json",
+		"sha256": "d1a0b959e6890d1647c9cd2ed144cb298c435441345e42dbd515f7bf05a2d970",
 		"argv": [
 			"metadata",
 			"--format-version",
@@ -655,7 +655,7 @@
 	"cargoFiles": [
 		{
 			"path": "Cargo.lock",
-			"sha256": "d69f9a4ebce6e4d4a2e1016184c11e5691a3c1673ddc44091c2384b0c3fe26ba"
+			"sha256": "bfdb06c91341ea8f8853426b9482d0d3799bb39b7d81e13c219062c0a4034845"
 		},
 		{
 			"path": "Cargo.toml",
@@ -663,23 +663,23 @@
 		},
 		{
 			"path": "crates/pi-agent/Cargo.toml",
-			"sha256": "4abdad7a4f9ca8d0c1c6d3c3657b3fd8c42bec92dec9eff7e9f31b53ff971c02"
+			"sha256": "b60b1aa49415944bf4612b793701e8dcc96713ffe4ad225e174849b8c8604dad"
 		},
 		{
 			"path": "crates/pi-ai/Cargo.toml",
-			"sha256": "1f1ff768736e5ec9dc920524da31c8a1b72dc662df80b8e632c2134357fed759"
+			"sha256": "5a37e3b44c79d713019cb7b05551197a4b835c334464f5116656d5454ae0e173"
 		},
 		{
 			"path": "crates/pi-ext/Cargo.toml",
-			"sha256": "afec86b78c529414ab6a097d43546c4c976eb9d6c7338c988eaeddc2ecbde77d"
+			"sha256": "4e3bffbc3c0b4a223bf3b0112b88d4bdd7e2de1648bf4c3bd617c4a309cd5f5c"
 		},
 		{
 			"path": "crates/pi-tui/Cargo.toml",
-			"sha256": "e786744a86ef632aa05723f68585ca5e0a360a55477d7c46c7c36000546b9165"
+			"sha256": "fdf80bb4897366765c2024330d164c8035f71271cbe7e38eb7ff5b200166a47d"
 		},
 		{
 			"path": "crates/pi/Cargo.toml",
-			"sha256": "88f7e4940195ea502c583cae9fc9589ad7107ac637fe0c3e0f9296aa93fa092e"
+			"sha256": "80697aebd3d0bdc006991d60ec8284a86ce0fe441c0f467827e5855340929261"
 		}
 	],
 	"vendorFiles": [

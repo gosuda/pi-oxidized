@@ -1,8 +1,8 @@
 {
 	"schema": "pi.deps.sbom.v1",
 	"capturedAt": "2026-12-22",
-	"captureHead": "22b8786cf6cfffad310b1c60d5b4c7b5d39932ac",
-	"contentSha256": "bb4705c4277c5bdda9da0f46fc1d1ade62a9cad98a43bfa35ff5a7c33d6287ce",
+	"captureHead": "0cc70bb291b41969dffd8cfaa7702460824a4b38",
+	"contentSha256": "6d7c2e31f006d50a054bc5336ea2f2c2f568e5086dc5521f77b62b5a72828bb0",
 	"content": {
 		"rust": {
 			"toolchainChannel": "1.98.0",
@@ -138,7 +138,7 @@
 				},
 				{
 					"name": "aws-config",
-					"version": "1.11.0",
+					"version": "1.15.0",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": true,
@@ -146,7 +146,7 @@
 				},
 				{
 					"name": "aws-credential-types",
-					"version": "1.3.0",
+					"version": "1.4.0",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -170,7 +170,7 @@
 				},
 				{
 					"name": "aws-runtime",
-					"version": "1.9.1",
+					"version": "1.12.0",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -178,7 +178,7 @@
 				},
 				{
 					"name": "aws-sdk-bedrockruntime",
-					"version": "1.142.0",
+					"version": "1.161.0",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": true,
@@ -186,7 +186,7 @@
 				},
 				{
 					"name": "aws-sdk-sso",
-					"version": "1.108.0",
+					"version": "1.126.0",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -194,7 +194,7 @@
 				},
 				{
 					"name": "aws-sdk-ssooidc",
-					"version": "1.110.0",
+					"version": "1.128.0",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -202,7 +202,7 @@
 				},
 				{
 					"name": "aws-sdk-sts",
-					"version": "1.113.0",
+					"version": "1.134.0",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -210,7 +210,7 @@
 				},
 				{
 					"name": "aws-sigv4",
-					"version": "1.5.1",
+					"version": "1.7.1",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -218,7 +218,7 @@
 				},
 				{
 					"name": "aws-smithy-async",
-					"version": "1.3.0",
+					"version": "1.3.1",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -226,7 +226,7 @@
 				},
 				{
 					"name": "aws-smithy-eventstream",
-					"version": "0.61.2",
+					"version": "0.61.6",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -234,7 +234,7 @@
 				},
 				{
 					"name": "aws-smithy-http",
-					"version": "0.64.0",
+					"version": "0.64.3",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -242,7 +242,7 @@
 				},
 				{
 					"name": "aws-smithy-http-client",
-					"version": "1.4.0",
+					"version": "1.6.1",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -250,7 +250,7 @@
 				},
 				{
 					"name": "aws-smithy-json",
-					"version": "0.63.0",
+					"version": "0.65.2",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -258,7 +258,7 @@
 				},
 				{
 					"name": "aws-smithy-observability",
-					"version": "0.3.0",
+					"version": "0.3.1",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -266,7 +266,7 @@
 				},
 				{
 					"name": "aws-smithy-query",
-					"version": "0.62.0",
+					"version": "0.64.1",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -274,7 +274,7 @@
 				},
 				{
 					"name": "aws-smithy-runtime",
-					"version": "1.14.0",
+					"version": "1.17.1",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -282,7 +282,7 @@
 				},
 				{
 					"name": "aws-smithy-runtime-api",
-					"version": "1.15.0",
+					"version": "1.23.0",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -290,7 +290,7 @@
 				},
 				{
 					"name": "aws-smithy-runtime-api-macros",
-					"version": "1.1.0",
+					"version": "1.2.0",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -298,7 +298,7 @@
 				},
 				{
 					"name": "aws-smithy-schema",
-					"version": "0.2.0",
+					"version": "1.3.1",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -306,7 +306,7 @@
 				},
 				{
 					"name": "aws-smithy-types",
-					"version": "1.6.2",
+					"version": "1.10.0",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -314,7 +314,7 @@
 				},
 				{
 					"name": "aws-smithy-xml",
-					"version": "0.62.0",
+					"version": "0.64.3",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -322,7 +322,7 @@
 				},
 				{
 					"name": "aws-types",
-					"version": "1.5.0",
+					"version": "1.8.0",
 					"license": "Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -738,7 +738,7 @@
 				},
 				{
 					"name": "ctutils",
-					"version": "0.4.2",
+					"version": "0.4.9",
 					"license": "Apache-2.0 OR MIT",
 					"source": "registry",
 					"direct": false,
@@ -1082,7 +1082,7 @@
 				},
 				{
 					"name": "form_urlencoded",
-					"version": "1.2.2",
+					"version": "1.2.3",
 					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -1306,24 +1306,8 @@
 				},
 				{
 					"name": "http",
-					"version": "0.2.12",
-					"license": "MIT OR Apache-2.0",
-					"source": "registry",
-					"direct": false,
-					"devOnly": false
-				},
-				{
-					"name": "http",
 					"version": "1.4.2",
 					"license": "MIT OR Apache-2.0",
-					"source": "registry",
-					"direct": false,
-					"devOnly": false
-				},
-				{
-					"name": "http-body",
-					"version": "0.4.6",
-					"license": "MIT",
 					"source": "registry",
 					"direct": false,
 					"devOnly": false
@@ -1698,7 +1682,7 @@
 				},
 				{
 					"name": "libc",
-					"version": "0.2.186",
+					"version": "0.2.192",
 					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -1722,7 +1706,7 @@
 				},
 				{
 					"name": "libsqlite3-sys",
-					"version": "0.38.2",
+					"version": "0.41.0",
 					"license": "MIT",
 					"source": "registry",
 					"direct": false,
@@ -1866,7 +1850,7 @@
 				},
 				{
 					"name": "mio",
-					"version": "1.2.2",
+					"version": "1.2.6",
 					"license": "MIT",
 					"source": "registry",
 					"direct": false,
@@ -1923,14 +1907,6 @@
 				{
 					"name": "num-derive",
 					"version": "0.4.2",
-					"license": "MIT OR Apache-2.0",
-					"source": "registry",
-					"direct": false,
-					"devOnly": false
-				},
-				{
-					"name": "num-integer",
-					"version": "0.1.46",
 					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -2178,16 +2154,8 @@
 				},
 				{
 					"name": "pin-project-lite",
-					"version": "0.2.17",
+					"version": "0.2.19",
 					"license": "Apache-2.0 OR MIT",
-					"source": "registry",
-					"direct": false,
-					"devOnly": false
-				},
-				{
-					"name": "pin-utils",
-					"version": "0.1.0",
-					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": false,
 					"devOnly": false
@@ -2274,7 +2242,7 @@
 				},
 				{
 					"name": "pulldown-cmark",
-					"version": "0.13.4",
+					"version": "0.13.6",
 					"license": "MIT",
 					"source": "registry",
 					"direct": true,
@@ -2546,7 +2514,7 @@
 				},
 				{
 					"name": "reqwest",
-					"version": "0.13.4",
+					"version": "0.13.5",
 					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": true,
@@ -2570,7 +2538,7 @@
 				},
 				{
 					"name": "rusqlite",
-					"version": "0.40.2",
+					"version": "0.44.0",
 					"license": "MIT",
 					"source": "registry",
 					"direct": true,
@@ -2594,7 +2562,7 @@
 				},
 				{
 					"name": "rustix",
-					"version": "1.1.4",
+					"version": "1.1.7",
 					"license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
 					"source": "registry",
 					"direct": true,
@@ -2642,7 +2610,7 @@
 				},
 				{
 					"name": "rustls-webpki",
-					"version": "0.103.15",
+					"version": "0.103.17",
 					"license": "ISC",
 					"source": "registry",
 					"direct": false,
@@ -2786,7 +2754,7 @@
 				},
 				{
 					"name": "serde_json",
-					"version": "1.0.151",
+					"version": "1.0.157",
 					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": true,
@@ -3234,7 +3202,7 @@
 				},
 				{
 					"name": "tokio",
-					"version": "1.53.1",
+					"version": "1.55.0",
 					"license": "MIT",
 					"source": "registry",
 					"direct": true,
@@ -3458,7 +3426,7 @@
 				},
 				{
 					"name": "url",
-					"version": "2.5.8",
+					"version": "2.5.9",
 					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": true,
@@ -3658,7 +3626,7 @@
 				},
 				{
 					"name": "webpki-roots",
-					"version": "1.0.8",
+					"version": "1.0.12",
 					"license": "CDLA-Permissive-2.0",
 					"source": "registry",
 					"direct": false,
@@ -3771,6 +3739,14 @@
 				{
 					"name": "windows-interface",
 					"version": "0.59.3",
+					"license": "MIT OR Apache-2.0",
+					"source": "registry",
+					"direct": false,
+					"devOnly": false
+				},
+				{
+					"name": "windows-link",
+					"version": "0.101.0",
 					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -4034,24 +4010,24 @@
 				},
 				{
 					"name": "zstd",
-					"version": "0.13.3",
-					"license": "MIT",
+					"version": "0.13.6",
+					"license": "BSD-3-Clause",
 					"source": "registry",
 					"direct": true,
 					"devOnly": false
 				},
 				{
 					"name": "zstd-safe",
-					"version": "7.2.4",
-					"license": "MIT OR Apache-2.0",
+					"version": "7.4.2",
+					"license": "BSD-3-Clause",
 					"source": "registry",
 					"direct": false,
 					"devOnly": false
 				},
 				{
 					"name": "zstd-sys",
-					"version": "2.0.16+zstd.1.5.7",
-					"license": "MIT/Apache-2.0",
+					"version": "2.2.0+zstd.1.6.0",
+					"license": "BSD-3-Clause AND BSD-2-Clause",
 					"source": "registry",
 					"direct": false,
 					"devOnly": false
@@ -7370,7 +7346,7 @@
 	"stagedInputProvenance": {
 		"schema": "pi.deps.staged-inputs.v1",
 		"mode": "staged",
-		"baseHead": "22b8786cf6cfffad310b1c60d5b4c7b5d39932ac",
+		"baseHead": "0cc70bb291b41969dffd8cfaa7702460824a4b38",
 		"objectFormat": "sha1",
 		"pathspecs": [
 			".cargo/config",
@@ -7418,7 +7394,7 @@
 			{
 				"path": "Cargo.lock",
 				"mode": "100644",
-				"blob": "a32945703be29f7dac3f4e9e96da980e5da4c1e1"
+				"blob": "21c86198be3823f10a19cc1ad9ec8aa3992d7ffc"
 			},
 			{
 				"path": "Cargo.toml",
@@ -7433,27 +7409,27 @@
 			{
 				"path": "crates/pi-agent/Cargo.toml",
 				"mode": "100644",
-				"blob": "7a7a5b4ceff032bca3b6aa4192719fb29b808053"
+				"blob": "598965d79eb3240f2feeb4130c84b10b84753905"
 			},
 			{
 				"path": "crates/pi-ai/Cargo.toml",
 				"mode": "100644",
-				"blob": "69397855ac69f6518cd52985daead74965033100"
+				"blob": "69d6ba3016fdbdcd896184e966281770c1692f40"
 			},
 			{
 				"path": "crates/pi-ext/Cargo.toml",
 				"mode": "100644",
-				"blob": "15c5a0358f4fe5926645c2b2ead457d1ae63cd0b"
+				"blob": "71776315c5b4c1a12d7751ea8f7ed9d4726ea7a8"
 			},
 			{
 				"path": "crates/pi-tui/Cargo.toml",
 				"mode": "100644",
-				"blob": "98c6be39627e25d15ac6bd96968213e28399581b"
+				"blob": "bf724e91a64b85617db02634f6f1cdfb7be1c280"
 			},
 			{
 				"path": "crates/pi/Cargo.toml",
 				"mode": "100644",
-				"blob": "2cfeb5e6d5d97395b586b0cb17c729fbddf7ff6a"
+				"blob": "be90f90d88f52a1e92a84d8523c899d54375d3c6"
 			},
 			{
 				"path": "package.json",
