@@ -116,7 +116,7 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4
         with:
-          toolchain: ${{ matrix.target == 'x86_64-apple-darwin' && '1.98.0-x86_64-apple-darwin' || '1.98.0' }}
+          toolchain: 1.98.0
           targets: ${{ matrix.target }}
 
       - name: Set up Bun

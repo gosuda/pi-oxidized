@@ -199,13 +199,17 @@ describe("writeZip determinism", () => {
 		expect(decodeDos(date, time)).toBe("2107-03-16T12:56:30Z");
 	});
 
-	test("zip is readable by host `unzip` and lists entries in sorted order", async () => {
+	test("zip is readable by an independent host archiver and lists entries in sorted order", async () => {
 		const entries = [
 			{ path: "zeta", data: new Uint8Array([9]), mode: 0o644 },
 			{ path: "alpha", data: new Uint8Array([1]), mode: 0o644 },
 		];
 		await writeZip(entries, join(work, "order.zip"), { sourceDateEpoch: 0 });
-		const proc = Bun.spawnSync(["unzip", "-l", join(work, "order.zip")]);
+		const archive = join(work, "order.zip");
+		const command =
+			process.platform === "win32" ? ["tar", "-tf", archive] : ["unzip", "-l", archive];
+		const proc = Bun.spawnSync(command);
+		expect(proc.exitCode).toBe(0);
 		const out = proc.stdout?.toString("utf8") ?? "";
 		const fileLines = out
 			.split("\n")
