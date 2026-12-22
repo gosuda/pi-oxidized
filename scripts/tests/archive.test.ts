@@ -206,10 +206,16 @@ describe("writeZip determinism", () => {
 			{ path: "alpha", data: new Uint8Array([1]), mode: 0o644 },
 		];
 		await writeZip(entries, join(work, "order.zip"), { sourceDateEpoch: 0 });
+		const zipPath = join(work, "order.zip");
 		const command =
 			process.platform === "win32"
-				? ["tar", "--force-local", "-tf", join(work, "order.zip")]
-				: ["unzip", "-l", join(work, "order.zip")];
+				? [
+						"powershell",
+						"-NoProfile",
+						"-Command",
+						`Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::OpenRead('${zipPath.replaceAll("'", "''")}').Entries | ForEach-Object { $_.FullName }`,
+					]
+				: ["unzip", "-l", zipPath];
 		const proc = spawnSync(command[0] as string, command.slice(1), { cwd: work, encoding: "utf8" });
 		if (proc.status !== 0) {
 			throw new Error(`host archiver exited ${proc.status}: ${proc.stderr}`);
