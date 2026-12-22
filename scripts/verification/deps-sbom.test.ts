@@ -348,7 +348,7 @@ describe("SBOM content structure", () => {
 			"ignore@0.4.33",
 			"jiff@0.2.35",
 			"schemars@1.2.2",
-			"serde@1.0.229",
+			"serde@1.0.230",
 			"serde_json@1.0.151",
 			"thiserror@2.0.20",
 			"tokio-util@0.7.19",
@@ -395,7 +395,7 @@ describe("SBOM drift detection", () => {
 		const live = mutable();
 		const serde = live.rust.packages.find((p) => p.name === "serde");
 		if (serde === undefined) throw new Error("fixture lost serde");
-		serde.version = "1.0.230";
+		serde.version = "1.0.231";
 		expect(verifySnapshot(snapshot, live).some((d) => d.includes("serde"))).toBe(true);
 
 		const toolchainMoved = mutable();

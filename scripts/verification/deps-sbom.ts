@@ -476,17 +476,28 @@ function workflowPins(root: string): { rust: string; bun: string } {
 		resolve(root, ".github/workflows/release-verification.yml"),
 		"utf8",
 	);
-	const rust = text.match(/toolchain:\s*(\S+)/);
-	const bun = text.match(/bun-version:\s*(\S+)/);
+	const rust = literalWorkflowPin(text, "toolchain");
+	const bun = literalWorkflowPin(text, "bun-version");
 	if (rust === null || bun === null) {
 		throw new Error("release-verification.yml: toolchain/bun-version pins not found");
 	}
-	const rustPin = rust[1];
-	const bunPin = bun[1];
+	const rustPin = rust;
+	const bunPin = bun;
 	if (rustPin === undefined || bunPin === undefined) {
 		throw new Error("release-verification.yml: toolchain/bun-version pins did not capture a value");
 	}
 	return { rust: rustPin, bun: bunPin };
+}
+
+function literalWorkflowPin(text: string, key: string): string | null {
+	const pattern = new RegExp(`^\\s*${key}:\\s*(\\S+)\\s*$`, "gm");
+	for (const match of text.matchAll(pattern)) {
+		const value = match[1];
+		if (value !== undefined && !value.includes("${")) {
+			return value;
+		}
+	}
+	return null;
 }
 
 export function toolchainChannel(root: string): string {

@@ -1,12 +1,12 @@
 {
 	"schema": "pi.deps.sbom.v1",
 	"capturedAt": "2026-12-22",
-	"captureHead": "89ed195e6393f633a556ed19efc2d0a660d3df0a",
-	"contentSha256": "312970c9a60c7780bcdd69d0b903a10c28b312959709e527f94d7f9dbc16f890",
+	"captureHead": "22b8786cf6cfffad310b1c60d5b4c7b5d39932ac",
+	"contentSha256": "bb4705c4277c5bdda9da0f46fc1d1ade62a9cad98a43bfa35ff5a7c33d6287ce",
 	"content": {
 		"rust": {
 			"toolchainChannel": "1.98.0",
-			"ciRustToolchain": "${{",
+			"ciRustToolchain": "1.98.0",
 			"packages": [
 				{
 					"name": "adler2",
@@ -7370,7 +7370,7 @@
 	"stagedInputProvenance": {
 		"schema": "pi.deps.staged-inputs.v1",
 		"mode": "staged",
-		"baseHead": "89ed195e6393f633a556ed19efc2d0a660d3df0a",
+		"baseHead": "22b8786cf6cfffad310b1c60d5b4c7b5d39932ac",
 		"objectFormat": "sha1",
 		"pathspecs": [
 			".cargo/config",
@@ -7498,7 +7498,7 @@
 			{
 				"path": "scripts/verification/deps-sbom.ts",
 				"mode": "100755",
-				"blob": "ccb487f5d4806b43417e754d1a3f38f9f7e40352"
+				"blob": "51eba6ecba60d479f916d8e5c94f069f241b7239"
 			},
 			{
 				"path": "scripts/verification/vendor-provenance.ts",
