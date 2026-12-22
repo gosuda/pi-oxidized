@@ -33,11 +33,27 @@ entry is an audit failure at DEPS-D1.
 
 | head | date | subject | class | checks |
 |---|---|---|---|---|
+| 5d38f441ac1f | 2026-12-22 | crate:ctutils | S | E1:fail E2:pass E3:fail E4:pass |
+| 5d38f441ac1f | 2026-12-22 | crate:libsqlite3-sys | S | E1:fail E2:pass E3:fail E4:pass |
+| 5d38f441ac1f | 2026-12-22 | crate:pin-utils | S | E1:fail E2:pass E3:pass E4:pass |
+| 5d38f441ac1f | 2026-12-22 | crate:pulldown-cmark | S | E1:fail E2:pass E3:fail E4:pass |
+| 5d38f441ac1f | 2026-12-22 | crate:rustix | S | E1:fail E2:pass E3:fail E4:pass |
+| 5d38f441ac1f | 2026-12-22 | crate:rustls-webpki | S | E1:fail E2:pass E3:fail E4:pass |
+| 5d38f441ac1f | 2026-12-22 | crate:serde_json | S | E1:fail E2:pass E3:fail E4:pass |
+| 5d38f441ac1f | 2026-12-22 | crate:tokio | S | E1:fail E2:pass E3:fail E4:pass |
+| 5d38f441ac1f | 2026-12-22 | crate:url | S | E1:fail E2:pass E3:fail E4:pass |
+| 5d38f441ac1f | 2026-12-22 | crate:webpki-roots | S | E1:fail E2:pass E3:fail E4:pass |
+| 5d38f441ac1f | 2026-12-22 | crate:zstd | S | E1:fail E2:pass E3:fail E4:pass |
+| 5d38f441ac1f | 2026-12-22 | crate:zstd-safe | S | E1:fail E2:pass E3:fail E4:pass |
+| 5d38f441ac1f | 2026-12-22 | crate:zstd-sys | S | E1:fail E2:pass E3:fail E4:pass |
+| 5d38f441ac1f | 2026-12-22 | crate:pin-project-lite | S | E1:fail E2:pass E3:fail E4:pass |
 | a8896826f4b0 | 2026-09-05 | npm:typebox | S | E1:fail E2:fail E3:pass E4:pass |
 | a8896826f4b0 | 2026-09-05 | npm:@types/bun | E | E1:pass E2:pass E3:pass E4:pass |
 | a8896826f4b0 | 2026-09-05 | tool:bun-runtime | S | E1:pass E2:fail E3:fail E4:fail |
 
 ## Records
+- **5d38f441ac1f / cargo CVE-yank remediation batch (2026-12-22) — live remediation, 14 crate rows.** The pre-remediation `cargo deny` scan reported: `ctutils` RUSTSEC-2026-0385; `libsqlite3-sys` RUSTSEC-2026-0459; `pin-utils` RUSTSEC-2026-0441; `pulldown-cmark` RUSTSEC-2026-0414/0433; `rustix` RUSTSEC-2026-0486; `rustls-webpki` RUSTSEC-2026-0382; `serde_json` RUSTSEC-2026-0649/0650/0659; `tokio` RUSTSEC-2026-0386; `url` RUSTSEC-2026-0592; `webpki-roots` RUSTSEC-2026-0381; `zstd` RUSTSEC-2026-0391; `zstd-safe` RUSTSEC-2026-0398/0403; `zstd-sys` RUSTSEC-2026-0410; and yanked `pin-project-lite` 0.2.17. Atomic remediation commit `5d38f441ac1f05340503fa1d083e8e5e1e9df20e` moved the affected graph to `ctutils` 0.4.9, `libsqlite3-sys` 0.41.0, `pin-utils` removed, `pulldown-cmark` 0.13.6, `rustix` 1.1.7, `rustls-webpki` 0.103.17, `serde_json` 1.0.157, `tokio` 1.55.0, `url` 2.5.9, `webpki-roots` 0.26.11/1.0.12, `zstd` 0.13.6, `zstd-safe` 7.4.2, `zstd-sys` 2.2.0+zstd.1.6.0, and `pin-project-lite` 0.2.19, with `Cargo.lock` and the SBOM/reference refreshes in the same commit. The checker classified each subject against the pre-change staged reference captured under `/tmp/pi-pre-reference`: 14/14 invocations exited 0, emitted `DEPENDENCY_EXPOSURE_OK`, and decided Class S (rows above). Gates run: dependency-exposure self-check green; `verify:sbom` green against refreshed baseline captureHead `0cc70bb2`; scripts TypeScript check and scripts tests green in hosted CI; Rust fmt, clippy `--locked -D warnings`, workspace tests, vendored crossterm tests, fixture freshness, documentation-evidence ledger, and `cargo deny check` green in the x86_64 Linux release job; Bun production advisory scans clean on root (31 packages), `packages/extension-host` (30 packages), and `packages/pi-tui-protocol` (0 packages). Performance evidence from the hosted compatibility-performance artifact has `pass: true` and zero blockers. Full seven-target proof: workflow run [51140809672](https://github.com/gosuda/pi-oxidized/actions/runs/51140809672) at `d00bfddf3009c38f1f4d386cfd7fa1268c5fb207` completed successfully with every Build & Verify leg green — `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, `x86_64-apple-darwin`, `aarch64-apple-darwin`, `x86_64-pc-windows-msvc`, and both musl legs — plus all compatibility-matrix shards green. The x86 macOS leg additionally validates the exact Bun 1.3.14 `--cpu=x64` dependency-resolution repair locally reproduced before dispatch.
+
 - **a8896826f4b0 / platform-fix re-capture (2026-09-05) — sanity rows re-decided, not new verdicts.** The CI platform batch (repo-wide LF pin, posix surface paths, exec-bit host gate in `stage.ts`) changed an authority module, invalidating the bundle pin by design; every non-musl leg failed the self-check on authority drift. Mechanical regeneration at `a889682` captured 2,451 metafile inputs with captureHead `a8896826f4b0`; all three classes stayed unchanged. `verify:dependency-exposure` 33/33 green.
 
 - **ab1a3524f876 / witness-accuracy re-capture (2026-09-05) — sanity rows re-decided, not new verdicts.** The `cc0181b` record named a captureHead that cannot reproduce its own bundle: the tmpdir staging change landed in `2be7ca2` while the capture ran with the script dirty, and the capture tool did not count itself as a relevant pathspec so its own assert let it pass. The tool now lists its own path, and mechanical regeneration at `ab1a352` captured 2,451 metafile inputs (zero `providers/data/` paths, no staging residue) with captureHead `ab1a3524f876`; all three classes stayed unchanged. `verify:dependency-exposure` 33/33 green. Superseded same-day by the platform-fix re-capture above, whose head carries the CI platform batch.
