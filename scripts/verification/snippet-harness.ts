@@ -17,7 +17,7 @@
  * per checkout.
  */
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { basename, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { SpawnRunner, type RunResult } from "../release/runner.ts";
 import { rootPatchTables } from "./vendor-provenance.ts";
@@ -496,6 +496,7 @@ export async function runRustLane(root: string, allFences: readonly RegisteredFe
 			"",
 		].join("\n");
 		writeFileSync(join(laneRoot, "Cargo.toml"), manifest);
+		copyFileSync(join(resolve(root), "Cargo.lock"), join(laneRoot, "Cargo.lock"));
 		let result: RunResult;
 		try {
 			result = await new SpawnRunner().run("cargo", ["check", "--offline", "--message-format=json"], {
