@@ -19,7 +19,7 @@ futures = { version = "=0.3.34", default-features = false, features = ["alloc", 
 pulldown-cmark = { version = "=0.13.4", default-features = false }
 ratatui = { version = "=0.30.2", default-features = false, features = ["crossterm_0_29", "scrolling-regions", "underline-color"] }
 thiserror = "=2.0.20"
-serde = { version = "=1.0.229", features = ["derive"] }
+serde = { version = "=1.0.230", features = ["derive"] }
 tokio = { version = "=1.53.1", default-features = false, features = ["macros", "rt", "sync", "time"] }
 unicode-casefold = "=0.2.0"
 unicode-segmentation = "=1.13.3"
