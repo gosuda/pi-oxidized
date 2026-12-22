@@ -127,7 +127,15 @@ jobs:
           bun-download-url: ${{ matrix.target == 'x86_64-apple-darwin' && 'https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-darwin-aarch64.zip' || '' }}
       - name: Install dependencies
         if: matrix.musl != 'true'
-        run: bun install --frozen-lockfile
+        shell: bash
+        run: |
+          if [ "${{ matrix.target }}" = x86_64-apple-darwin ]; then
+            # Root TypeScript scripts run through the x64 Node toolchain on this leg;
+            # Bun itself is the native arm64 executable used for cross-compilation.
+            bun install --frozen-lockfile --cpu=x64
+          else
+            bun install --frozen-lockfile
+          fi
 
       # Musl legs need the reference too: the musl archive ships a compiled
       # sidecar (9f4aafa), whose build links the reference workspace.
