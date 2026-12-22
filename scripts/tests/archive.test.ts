@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -206,10 +207,14 @@ describe("writeZip determinism", () => {
 		];
 		await writeZip(entries, join(work, "order.zip"), { sourceDateEpoch: 0 });
 		const command =
-			process.platform === "win32" ? ["tar", "-tf", "order.zip"] : ["unzip", "-l", "order.zip"];
-		const proc = Bun.spawnSync(command, { cwd: work });
-		expect(proc.exitCode).toBe(0);
-		const out = proc.stdout?.toString("utf8") ?? "";
+			process.platform === "win32"
+				? ["tar", "--force-local", "-tf", join(work, "order.zip")]
+				: ["unzip", "-l", join(work, "order.zip")];
+		const proc = spawnSync(command[0] as string, command.slice(1), { cwd: work, encoding: "utf8" });
+		if (proc.status !== 0) {
+			throw new Error(`host archiver exited ${proc.status}: ${proc.stderr}`);
+		}
+		const out = proc.stdout;
 		const fileLines = out
 			.split("\n")
 			.map((l) => l.trim())
