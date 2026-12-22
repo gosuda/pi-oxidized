@@ -205,10 +205,9 @@ describe("writeZip determinism", () => {
 			{ path: "alpha", data: new Uint8Array([1]), mode: 0o644 },
 		];
 		await writeZip(entries, join(work, "order.zip"), { sourceDateEpoch: 0 });
-		const archive = join(work, "order.zip");
 		const command =
-			process.platform === "win32" ? ["tar", "-tf", archive] : ["unzip", "-l", archive];
-		const proc = Bun.spawnSync(command);
+			process.platform === "win32" ? ["tar", "-tf", "order.zip"] : ["unzip", "-l", "order.zip"];
+		const proc = Bun.spawnSync(command, { cwd: work });
 		expect(proc.exitCode).toBe(0);
 		const out = proc.stdout?.toString("utf8") ?? "";
 		const fileLines = out
