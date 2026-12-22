@@ -1,10 +1,10 @@
 {
 	"schema": "pi.deps.exposure-reference.v1",
-	"capturedAt": "2026-10-01T00:30:33.696Z",
-	"captureHead": "6188be832b7bb2ce83bda32293d4a07908e58c8e",
+	"capturedAt": "2026-12-22T12:47:22.425Z",
+	"captureHead": "13bcb313b4b528ee5397ef53392983ebbcd6470e",
 	"metafile": {
-		"projectionPath": "metafile-projection.a22226891d9c4f8efca850f8b8a0a751cf0cce1fcec3ad4eea2a5d3c1a2eea20.json",
-		"sha256": "a22226891d9c4f8efca850f8b8a0a751cf0cce1fcec3ad4eea2a5d3c1a2eea20",
+		"projectionPath": "metafile-projection.36861057b38654861547e8b9c7f94b9b4952ac79056e3b4454a46b9f69b25945.json",
+		"sha256": "36861057b38654861547e8b9c7f94b9b4952ac79056e3b4454a46b9f69b25945",
 		"entry": "./src/main.ts",
 		"hostDirRel": "packages/extension-host",
 		"argv": [
@@ -17,10 +17,10 @@
 			"--target",
 			"bun-linux-x64-baseline",
 			"--outfile",
-			"/tmp/exposure-capture-LU34Ot/pi-extension-host",
-			"--metafile=/tmp/exposure-capture-LU34Ot/metafile.json"
+			"/tmp/exposure-capture-E9cwMn/pi-extension-host",
+			"--metafile=/tmp/exposure-capture-E9cwMn/metafile.json"
 		],
-		"metafileSha256": "b752d411d06fada7781bef2699deecfa7994378a8e8bd398c1621e881625a062"
+		"metafileSha256": "64c54145f83483a1254cd8e70887058f039d010d67cc2baff61a65fca719c031"
 	},
 	"cargo": {
 		"projectionPath": "cargo-graph-projection.bb5cf5659db2aec137d16f02d4f6d1057e892e8c5bd5ce50776b478f354e7629.json",
@@ -93,7 +93,7 @@
 	"cargoFiles": [
 		{
 			"path": "Cargo.lock",
-			"sha256": "1c4939a4eaaab66fa7159762ee7baae8d81e68ab16a6e3bdb85312464b4c9fb3"
+			"sha256": "ea30af8860744b620cff2e0bd04681bd5374232b2a1cbba9c1570f4a69619d9f"
 		},
 		{
 			"path": "Cargo.toml",
