@@ -1,11 +1,11 @@
 {
 	"schema": "pi.deps.exposure-reference.v1",
-	"capturedAt": "2026-12-24T15:35:46.022Z",
-	"captureHead": "1e48102dfdd590052f8906e1684ad302d0bc4ed0",
+	"capturedAt": "2026-12-24T15:59:52.145Z",
+	"captureHead": "584da923bfa8eef85cf048a187fb9ae86e8de803",
 	"stagedInputProvenance": {
 		"schema": "pi.deps.staged-inputs.v1",
 		"mode": "staged",
-		"baseHead": "1e48102dfdd590052f8906e1684ad302d0bc4ed0",
+		"baseHead": "584da923bfa8eef85cf048a187fb9ae86e8de803",
 		"objectFormat": "sha1",
 		"pathspecs": [
 			".cargo/config",
@@ -565,8 +565,8 @@
 		]
 	},
 	"metafile": {
-		"projectionPath": "metafile-projection.ee8fb3a93acdd9d22ef87869e4706cedd712c74898ac3235a7c4ab40afe25df7.json",
-		"sha256": "ee8fb3a93acdd9d22ef87869e4706cedd712c74898ac3235a7c4ab40afe25df7",
+		"projectionPath": "metafile-projection.d913445dc0aeeba5a541e6d65a8c3f834a4b46e11bc21608e077406c6506432b.json",
+		"sha256": "d913445dc0aeeba5a541e6d65a8c3f834a4b46e11bc21608e077406c6506432b",
 		"entry": "./src/main.ts",
 		"hostDirRel": "packages/extension-host",
 		"argv": [
@@ -582,7 +582,7 @@
 			"<exposure-capture-staging>/pi-extension-host",
 			"--metafile=<exposure-capture-staging>/metafile.json"
 		],
-		"metafileSha256": "619774a4d39e6124fc5dafc5a632e046bd9483794379aaa7d1972f0c8f0f26a1"
+		"metafileSha256": "1c189e39ccca8ac103a01ca794832b957adcd6b9d1bb8c3167ac574891560100"
 	},
 	"cargo": {
 		"projectionPath": "cargo-graph-projection.d1a0b959e6890d1647c9cd2ed144cb298c435441345e42dbd515f7bf05a2d970.json",

@@ -1,7 +1,7 @@
 {
 	"schema": "pi.deps.sbom.v1",
 	"capturedAt": "2026-12-24",
-	"captureHead": "1e48102dfdd590052f8906e1684ad302d0bc4ed0",
+	"captureHead": "584da923bfa8eef85cf048a187fb9ae86e8de803",
 	"contentSha256": "6d7c2e31f006d50a054bc5336ea2f2c2f568e5086dc5521f77b62b5a72828bb0",
 	"content": {
 		"rust": {
@@ -7346,7 +7346,7 @@
 	"stagedInputProvenance": {
 		"schema": "pi.deps.staged-inputs.v1",
 		"mode": "staged",
-		"baseHead": "1e48102dfdd590052f8906e1684ad302d0bc4ed0",
+		"baseHead": "584da923bfa8eef85cf048a187fb9ae86e8de803",
 		"objectFormat": "sha1",
 		"pathspecs": [
 			".cargo/config",
@@ -7389,7 +7389,7 @@
 			{
 				"path": ".github/workflows/release-verification.yml",
 				"mode": "100644",
-				"blob": "5c2a9c731585bd68da8ecfd6e7e22b123163285b"
+				"blob": "81881418d524d830602a3539cca5172cf872a5cd"
 			},
 			{
 				"path": "Cargo.lock",

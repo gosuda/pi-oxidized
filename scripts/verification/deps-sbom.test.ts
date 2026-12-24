@@ -463,7 +463,7 @@ describe("SBOM drift detection", () => {
 		const live = mutable();
 		const serde = live.rust.packages.find((p) => p.name === "serde");
 		if (serde === undefined) throw new Error("fixture lost serde");
-		serde.version = "1.0.231";
+		serde.version = "0.0.0";
 		expect(verifySnapshot(snapshot, live).some((d) => d.includes("serde"))).toBe(true);
 
 		const toolchainMoved = mutable();

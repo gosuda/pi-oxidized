@@ -27,6 +27,17 @@ const FIXTURE_ROOT = "scripts/verification/fixtures/docs-snippets";
 const RUST_TIMEOUT_MS = 10 * 60_000;
 const TS_TIMEOUT_MS = 2 * 60_000;
 
+function workspaceRustVersion(root: string): string {
+	const parsed = Bun.TOML.parse(readFileSync(join(resolve(root), "Cargo.toml"), "utf8"));
+	const workspace = "workspace" in parsed ? parsed.workspace : undefined;
+	if (workspace === null || typeof workspace !== "object" || Array.isArray(workspace)) throw new Error("root Cargo.toml: [workspace] must be a table");
+	const pkg = "package" in workspace ? workspace.package : undefined;
+	if (pkg === null || typeof pkg !== "object" || Array.isArray(pkg)) throw new Error("root Cargo.toml: [workspace.package] must be a table");
+	const rustVersion = "rust-version" in pkg ? pkg["rust-version"] : undefined;
+	if (typeof rustVersion !== "string" || !/^\d+\.\d+\.\d+$/.test(rustVersion)) throw new Error("root Cargo.toml: workspace rust-version must be an exact x.y.z version");
+	return rustVersion;
+}
+
 export const EXCLUDED_EXAMPLE_PRODUCTS = [
 	"with-deps",
 	"custom-provider-anthropic",
@@ -485,7 +496,7 @@ export async function runRustLane(root: string, allFences: readonly RegisteredFe
 			'name = "pi-snippet-harness"',
 			'version = "0.0.0"',
 			'edition = "2024"',
-			'rust-version = "1.97.1"',
+			`rust-version = ${JSON.stringify(workspaceRustVersion(root))}`,
 			"publish = false",
 			"",
 			"[dependencies]",
@@ -496,6 +507,8 @@ export async function runRustLane(root: string, allFences: readonly RegisteredFe
 			"",
 		].join("\n");
 		writeFileSync(join(laneRoot, "Cargo.toml"), manifest);
+		// Anchor dependency resolution to the workspace graph that CI prefetches;
+		// a consumer-style re-resolution can select versions absent from the offline cache.
 		copyFileSync(join(resolve(root), "Cargo.lock"), join(laneRoot, "Cargo.lock"));
 		let result: RunResult;
 		try {
