@@ -2291,8 +2291,12 @@ impl ModelRuntime {
     }
 
     fn update_model_snapshot_from_maps(&self) {
+        // Keep the model-map guard until the snapshot swap completes. Snapshot
+        // publication then serializes with refresh_availability's full snapshot
+        // replacement in the same lock order.
+        let maps = lock(&self.inner.provider_models);
         let mut all = Vec::new();
-        for models in lock(&self.inner.provider_models).values() {
+        for models in maps.values() {
             all.extend(models.iter().cloned());
         }
         all.sort_by(|left, right| {
@@ -2393,19 +2397,19 @@ impl ModelRuntime {
             });
         }
 
-        let all = {
-            let maps = lock(&self.inner.provider_models);
-            let mut all = Vec::new();
-            for models in maps.values() {
-                all.extend(models.iter().cloned());
-            }
-            all.sort_by(|left, right| {
-                left.provider
-                    .cmp(&right.provider)
-                    .then_with(|| left.id.cmp(&right.id))
-            });
-            all
-        };
+        // Read the model map and replace the snapshot in one nested critical
+        // section. A registration that publishes before this section is read
+        // here; one that publishes after it updates the snapshot afterward.
+        let maps = lock(&self.inner.provider_models);
+        let mut all = Vec::new();
+        for models in maps.values() {
+            all.extend(models.iter().cloned());
+        }
+        all.sort_by(|left, right| {
+            left.provider
+                .cmp(&right.provider)
+                .then_with(|| left.id.cmp(&right.id))
+        });
         let available = all
             .iter()
             .filter(|model| configured.contains(&model.provider))
