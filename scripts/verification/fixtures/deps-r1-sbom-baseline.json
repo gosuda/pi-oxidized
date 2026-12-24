@@ -1,8 +1,8 @@
 {
 	"schema": "pi.deps.sbom.v1",
-	"capturedAt": "2026-11-28",
-	"captureHead": "481841d2630350878fbdcee0800025d7e2b7bc28",
-	"contentSha256": "143746080e6d41d5367f0657f628c8d6de913c582b8aacf5da0045fa5f64983f",
+	"capturedAt": "2026-12-24",
+	"captureHead": "dd0958b2a112683aa729bd5542352818d72d6d03",
+	"contentSha256": "6e3c30417653b878043fb651820ca471b51f85e58629acd426886f31a6d72e33",
 	"content": {
 		"rust": {
 			"toolchainChannel": "1.98.0",
@@ -2170,7 +2170,7 @@
 				},
 				{
 					"name": "pin-project-lite",
-					"version": "0.2.17",
+					"version": "0.2.19",
 					"license": "Apache-2.0 OR MIT",
 					"source": "registry",
 					"direct": false,
@@ -2730,7 +2730,7 @@
 				},
 				{
 					"name": "serde",
-					"version": "1.0.229",
+					"version": "1.0.230",
 					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": true,
@@ -2746,7 +2746,7 @@
 				},
 				{
 					"name": "serde_core",
-					"version": "1.0.229",
+					"version": "1.0.230",
 					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -2754,7 +2754,7 @@
 				},
 				{
 					"name": "serde_derive",
-					"version": "1.0.229",
+					"version": "1.0.230",
 					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": false,
