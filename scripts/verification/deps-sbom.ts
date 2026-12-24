@@ -476,17 +476,29 @@ function workflowPins(root: string): { rust: string; bun: string } {
 		resolve(root, ".github/workflows/release-verification.yml"),
 		"utf8",
 	);
-	const rust = text.match(/toolchain:\s*(\S+)/);
+	const rust = text.match(/^\s*toolchain:\s*(.+)$/m);
 	const bun = text.match(/bun-version:\s*(\S+)/);
 	if (rust === null || bun === null) {
 		throw new Error("release-verification.yml: toolchain/bun-version pins not found");
 	}
-	const rustPin = rust[1];
+	const rustExpression = rust[1];
 	const bunPin = bun[1];
-	if (rustPin === undefined || bunPin === undefined) {
+	if (rustExpression === undefined || bunPin === undefined) {
 		throw new Error("release-verification.yml: toolchain/bun-version pins did not capture a value");
 	}
-	return { rust: rustPin, bun: bunPin };
+	// Matrix entries can qualify the same channel with a host triple (for
+	// example `1.98.0-x86_64-apple-darwin`). The SBOM records the channel, so
+	// every branch in the expression must agree after that qualification is
+	// removed.
+	const rustChannels = new Set(
+		[...rustExpression.matchAll(/(?<![A-Za-z0-9_.-])(\d+\.\d+\.\d+)(?:-[A-Za-z0-9_.-]+)?/g)].map(
+			(match) => match[1],
+		),
+	);
+	if (rustChannels.size !== 1) {
+		throw new Error("release-verification.yml: toolchain expression must use one Rust channel");
+	}
+	return { rust: [...rustChannels][0]!, bun: bunPin };
 }
 
 export function toolchainChannel(root: string): string {

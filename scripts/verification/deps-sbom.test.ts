@@ -348,7 +348,7 @@ describe("SBOM content structure", () => {
 			"ignore@0.4.33",
 			"jiff@0.2.35",
 			"schemars@1.2.2",
-			"serde@1.0.229",
+			"serde@1.0.230",
 			"serde_json@1.0.151",
 			"thiserror@2.0.20",
 			"tokio-util@0.7.19",
@@ -395,7 +395,7 @@ describe("SBOM drift detection", () => {
 		const live = mutable();
 		const serde = live.rust.packages.find((p) => p.name === "serde");
 		if (serde === undefined) throw new Error("fixture lost serde");
-		serde.version = "1.0.230";
+		serde.version = "0.0.0";
 		expect(verifySnapshot(snapshot, live).some((d) => d.includes("serde"))).toBe(true);
 
 		const toolchainMoved = mutable();
@@ -435,6 +435,16 @@ describe("SBOM staged capture root authority", () => {
 		expect(content.rust.packages.some((p) => p.name === "pi")).toBe(true);
 		expect(content.npm.lockfiles).toHaveLength(2);
 		expect(content.npm.surfaces).toHaveLength(3);
+	});
+
+	test("host-qualified matrix toolchain expressions record their shared channel", () => {
+		const root = makeMinimalRoot();
+		writeFileSync(
+			resolve(root, ".github/workflows/release-verification.yml"),
+			"toolchain: ${{ matrix.target == 'x86_64-apple-darwin' && '1.98.0-x86_64-apple-darwin' || '1.98.0' }}\n" +
+				"bun-version: 9.9.9\n",
+		);
+		expect(captureContent(root).rust.ciRustToolchain).toBe("1.98.0");
 	});
 
 	// The ~8 fixture iterations spawn git and cargo per iteration; Windows
