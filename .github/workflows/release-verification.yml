@@ -216,6 +216,12 @@ jobs:
         shell: bash
         run: bun run scripts/verification/docs-evidence.ts
 
+      - name: Install Rust audit and test tools
+        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b  # v2.91.7
+        with:
+          tool: cargo-deny@0.20.2,cargo-nextest@0.9.154
+
       # The full correctness and same-machine performance signal runs once;
       # the remaining four jobs stay focused on target-specific packaging.
       # Freshness gate first: it must see the committed bytes, before any
@@ -237,18 +243,14 @@ jobs:
         run: |
           cargo fmt --all --check
           cargo clippy --workspace --all-targets --locked -- -D warnings
-          cargo test --workspace --all-targets --no-fail-fast --locked
+          cargo nextest run --workspace --all-targets --no-fail-fast --locked
+          # nextest does not enumerate doctests; keep that surface explicit.
+          cargo test --workspace --doc --locked
 
           # The excluded vendor crate uses its own tracked lock. Both feature
           # sets are required: all-features selects tty, not the mio wake path.
           cargo test --manifest-path vendor/crossterm-0.29.0/Cargo.toml --features event-stream --locked -- --test-threads 1
           cargo test --manifest-path vendor/crossterm-0.29.0/Cargo.toml --all-features --locked -- --test-threads 1
-
-      - name: Install cargo-deny
-        if: matrix.target == 'x86_64-unknown-linux-gnu'
-        uses: taiki-e/install-action@41049aa56687c35e0afa74eed4f09cec4f9afabf  # v2.85.2
-        with:
-          tool: cargo-deny@0.20.2
 
       - name: Security and advisory audit (cargo-deny)
         if: matrix.target == 'x86_64-unknown-linux-gnu'
