@@ -471,52 +471,35 @@ function readRustTargets(root: string): readonly string[] {
 	return targets;
 }
 
-function workflowPins(root: string): { rust: string; bun: string } {
+export function workflowPins(root: string): { rust: string; bun: string } {
 	const text = readFileSync(
 		resolve(root, ".github/workflows/release-verification.yml"),
 		"utf8",
 	);
-	const rust = text.match(/^\s*toolchain:\s*(.+)$/m);
+	// The primary Rust setup is leg-conditional (a matrix expression), so a
+	// first-match scrape records `${{` instead of a pin. A literal in another
+	// job must not silently win over the SBOM lane either: every literal pin
+	// has to resolve to one value or the scrape fails closed.
+	const literals = [...text.matchAll(/^[ \t]*toolchain:\s*(\S+)/gm)]
+		.map((match) => match[1])
+		.filter((pin) => pin !== undefined && !pin.startsWith("$"));
+	const distinct = [...new Set(literals)];
+	if (distinct.length === 0) {
+		throw new Error("release-verification.yml: no literal toolchain pin (matrix expressions cannot anchor the SBOM)");
+	}
+	const rust = distinct[0];
+	if (distinct.length > 1 || rust === undefined) {
+		throw new Error(`release-verification.yml: toolchain pins disagree (${distinct.join(", ")})`);
+	}
 	const bun = text.match(/bun-version:\s*(\S+)/);
-	if (rust === null || bun === null) {
-		throw new Error("release-verification.yml: toolchain/bun-version pins not found");
+	if (bun === null) {
+		throw new Error("release-verification.yml: bun-version pin not found");
 	}
-	const rustExpression = rust[1];
 	const bunPin = bun[1];
-	if (rustExpression === undefined || bunPin === undefined) {
-		throw new Error("release-verification.yml: toolchain/bun-version pins did not capture a value");
+	if (bunPin === undefined) {
+		throw new Error("release-verification.yml: bun-version pin did not capture a value");
 	}
-	// Matrix entries can qualify the same channel with a host triple (for
-	// example `1.98.0-x86_64-apple-darwin`). The SBOM records the channel, so
-	// every branch in the expression must agree after that qualification is
-	// removed. Branch values are the quoted operands of `&&`/`||`; an
-	// unversioned branch must fail closed rather than disappear from the scan.
-	const trimmedExpression = rustExpression.trim();
-	const branchValues: string[] = [];
-	const direct = trimmedExpression.match(/^['"]?(\d+\.\d+\.\d+(?:-[A-Za-z0-9_.-]+)?)['"]?$/);
-	if (direct?.[1] !== undefined) {
-		branchValues.push(direct[1]);
-	} else {
-		for (const match of trimmedExpression.matchAll(/(?:&&|\|\|)\s*(?:'([^']+)'|"([^"]+)")/g)) {
-			const branch = match[1] ?? match[2];
-			if (branch !== undefined) branchValues.push(branch);
-		}
-	}
-	if (branchValues.length === 0) {
-		throw new Error("release-verification.yml: toolchain expression has no literal branch value");
-	}
-	const rustChannels = new Set<string>();
-	for (const branch of branchValues) {
-		const versioned = branch.match(/^(\d+\.\d+\.\d+)(?:-[A-Za-z0-9_.-]+)?$/);
-		if (versioned?.[1] === undefined) {
-			throw new Error(`release-verification.yml: toolchain branch ${JSON.stringify(branch)} is not versioned`);
-		}
-		rustChannels.add(versioned[1]);
-	}
-	if (rustChannels.size !== 1) {
-		throw new Error("release-verification.yml: toolchain expression must use one Rust channel");
-	}
-	return { rust: [...rustChannels][0]!, bun: bunPin };
+	return { rust, bun: bunPin };
 }
 
 export function toolchainChannel(root: string): string {
