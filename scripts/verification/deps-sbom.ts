@@ -489,12 +489,30 @@ function workflowPins(root: string): { rust: string; bun: string } {
 	// Matrix entries can qualify the same channel with a host triple (for
 	// example `1.98.0-x86_64-apple-darwin`). The SBOM records the channel, so
 	// every branch in the expression must agree after that qualification is
-	// removed.
-	const rustChannels = new Set(
-		[...rustExpression.matchAll(/(?<![A-Za-z0-9_.-])(\d+\.\d+\.\d+)(?:-[A-Za-z0-9_.-]+)?/g)].map(
-			(match) => match[1],
-		),
-	);
+	// removed. Branch values are the quoted operands of `&&`/`||`; an
+	// unversioned branch must fail closed rather than disappear from the scan.
+	const trimmedExpression = rustExpression.trim();
+	const branchValues: string[] = [];
+	const direct = trimmedExpression.match(/^['"]?(\d+\.\d+\.\d+(?:-[A-Za-z0-9_.-]+)?)['"]?$/);
+	if (direct?.[1] !== undefined) {
+		branchValues.push(direct[1]);
+	} else {
+		for (const match of trimmedExpression.matchAll(/(?:&&|\|\|)\s*(?:'([^']+)'|"([^"]+)")/g)) {
+			const branch = match[1] ?? match[2];
+			if (branch !== undefined) branchValues.push(branch);
+		}
+	}
+	if (branchValues.length === 0) {
+		throw new Error("release-verification.yml: toolchain expression has no literal branch value");
+	}
+	const rustChannels = new Set<string>();
+	for (const branch of branchValues) {
+		const versioned = branch.match(/^(\d+\.\d+\.\d+)(?:-[A-Za-z0-9_.-]+)?$/);
+		if (versioned?.[1] === undefined) {
+			throw new Error(`release-verification.yml: toolchain branch ${JSON.stringify(branch)} is not versioned`);
+		}
+		rustChannels.add(versioned[1]);
+	}
 	if (rustChannels.size !== 1) {
 		throw new Error("release-verification.yml: toolchain expression must use one Rust channel");
 	}

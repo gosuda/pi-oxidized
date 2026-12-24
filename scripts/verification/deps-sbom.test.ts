@@ -447,6 +447,16 @@ describe("SBOM staged capture root authority", () => {
 		expect(captureContent(root).rust.ciRustToolchain).toBe("1.98.0");
 	});
 
+	test("unversioned matrix toolchain branches fail closed", () => {
+		const root = makeMinimalRoot();
+		writeFileSync(
+			resolve(root, ".github/workflows/release-verification.yml"),
+			"toolchain: ${{ matrix.target == 'x86_64-apple-darwin' && 'stable' || '1.98.0' }}\n" +
+				"bun-version: 9.9.9\n",
+		);
+		expect(() => captureContent(root)).toThrow(/toolchain branch "stable" is not versioned/);
+	});
+
 	// The ~8 fixture iterations spawn git and cargo per iteration; Windows
 	// spawn costs push the total past the 5s default under load.
 	test("rejects missing, duplicate, or malformed release authorities", () => {
