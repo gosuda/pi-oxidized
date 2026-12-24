@@ -245,7 +245,7 @@ jobs:
           cargo clippy --workspace --all-targets --locked -- -D warnings
           cargo nextest run --workspace --all-targets --no-fail-fast --locked
           # nextest does not enumerate doctests; keep that surface explicit.
-          cargo test --workspace --doc --locked
+          cargo test --workspace --doc --no-fail-fast --locked
 
           # The excluded vendor crate uses its own tracked lock. Both feature
           # sets are required: all-features selects tty, not the mio wake path.
