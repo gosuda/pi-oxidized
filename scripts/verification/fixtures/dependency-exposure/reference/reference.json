@@ -1,11 +1,11 @@
 {
 	"schema": "pi.deps.exposure-reference.v1",
-	"capturedAt": "2026-12-22T14:59:37.103Z",
-	"captureHead": "0cc70bb291b41969dffd8cfaa7702460824a4b38",
+	"capturedAt": "2026-12-24T15:35:46.022Z",
+	"captureHead": "1e48102dfdd590052f8906e1684ad302d0bc4ed0",
 	"stagedInputProvenance": {
 		"schema": "pi.deps.staged-inputs.v1",
 		"mode": "staged",
-		"baseHead": "0cc70bb291b41969dffd8cfaa7702460824a4b38",
+		"baseHead": "1e48102dfdd590052f8906e1684ad302d0bc4ed0",
 		"objectFormat": "sha1",
 		"pathspecs": [
 			".cargo/config",
@@ -280,7 +280,7 @@
 			{
 				"path": "scripts/verification/dependency-exposure.ts",
 				"mode": "100755",
-				"blob": "bb67fe1d5df1c1327c5e63886dbcf36c96727597"
+				"blob": "ec9b9e237e237d247e7712014e80ea484e949896"
 			},
 			{
 				"path": "scripts/verification/vendor-provenance.ts",
@@ -565,8 +565,8 @@
 		]
 	},
 	"metafile": {
-		"projectionPath": "metafile-projection.293d7b111c8b547124ced9b16ed34f7671a4499f83085f265e84af98f5052f69.json",
-		"sha256": "293d7b111c8b547124ced9b16ed34f7671a4499f83085f265e84af98f5052f69",
+		"projectionPath": "metafile-projection.ee8fb3a93acdd9d22ef87869e4706cedd712c74898ac3235a7c4ab40afe25df7.json",
+		"sha256": "ee8fb3a93acdd9d22ef87869e4706cedd712c74898ac3235a7c4ab40afe25df7",
 		"entry": "./src/main.ts",
 		"hostDirRel": "packages/extension-host",
 		"argv": [
@@ -579,10 +579,10 @@
 			"--target",
 			"bun-linux-x64-baseline",
 			"--outfile",
-			"/tmp/exposure-capture-MgX1YN/pi-extension-host",
-			"--metafile=/tmp/exposure-capture-MgX1YN/metafile.json"
+			"<exposure-capture-staging>/pi-extension-host",
+			"--metafile=<exposure-capture-staging>/metafile.json"
 		],
-		"metafileSha256": "bcaf254dbecf684590048eb9d8ba8361aed83fe0a52caeeb968e3bb5a9208f41"
+		"metafileSha256": "619774a4d39e6124fc5dafc5a632e046bd9483794379aaa7d1972f0c8f0f26a1"
 	},
 	"cargo": {
 		"projectionPath": "cargo-graph-projection.d1a0b959e6890d1647c9cd2ed144cb298c435441345e42dbd515f7bf05a2d970.json",

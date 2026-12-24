@@ -1,7 +1,7 @@
 {
 	"schema": "pi.deps.sbom.v1",
-	"capturedAt": "2026-12-22",
-	"captureHead": "0cc70bb291b41969dffd8cfaa7702460824a4b38",
+	"capturedAt": "2026-12-24",
+	"captureHead": "1e48102dfdd590052f8906e1684ad302d0bc4ed0",
 	"contentSha256": "6d7c2e31f006d50a054bc5336ea2f2c2f568e5086dc5521f77b62b5a72828bb0",
 	"content": {
 		"rust": {
@@ -7346,7 +7346,7 @@
 	"stagedInputProvenance": {
 		"schema": "pi.deps.staged-inputs.v1",
 		"mode": "staged",
-		"baseHead": "0cc70bb291b41969dffd8cfaa7702460824a4b38",
+		"baseHead": "1e48102dfdd590052f8906e1684ad302d0bc4ed0",
 		"objectFormat": "sha1",
 		"pathspecs": [
 			".cargo/config",
@@ -7389,7 +7389,7 @@
 			{
 				"path": ".github/workflows/release-verification.yml",
 				"mode": "100644",
-				"blob": "3a802a9f198eaf6220eab455b5c1a70317da518b"
+				"blob": "5c2a9c731585bd68da8ecfd6e7e22b123163285b"
 			},
 			{
 				"path": "Cargo.lock",
@@ -7474,7 +7474,7 @@
 			{
 				"path": "scripts/verification/deps-sbom.ts",
 				"mode": "100755",
-				"blob": "51eba6ecba60d479f916d8e5c94f069f241b7239"
+				"blob": "0c0c71ddd7fffe6c6f8b652d8c4b254f7bef068c"
 			},
 			{
 				"path": "scripts/verification/vendor-provenance.ts",
