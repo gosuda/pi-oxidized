@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -199,14 +200,27 @@ describe("writeZip determinism", () => {
 		expect(decodeDos(date, time)).toBe("2107-03-16T12:56:30Z");
 	});
 
-	test("zip is readable by host `unzip` and lists entries in sorted order", async () => {
+	test("zip is readable by an independent host archiver and lists entries in sorted order", async () => {
 		const entries = [
 			{ path: "zeta", data: new Uint8Array([9]), mode: 0o644 },
 			{ path: "alpha", data: new Uint8Array([1]), mode: 0o644 },
 		];
 		await writeZip(entries, join(work, "order.zip"), { sourceDateEpoch: 0 });
-		const proc = Bun.spawnSync(["unzip", "-l", join(work, "order.zip")]);
-		const out = proc.stdout?.toString("utf8") ?? "";
+		const zipPath = join(work, "order.zip");
+		const command =
+			process.platform === "win32"
+				? [
+						"powershell",
+						"-NoProfile",
+						"-Command",
+						`Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::OpenRead('${zipPath.replaceAll("'", "''")}').Entries | ForEach-Object { $_.FullName }`,
+					]
+				: ["unzip", "-l", zipPath];
+		const proc = spawnSync(command[0] as string, command.slice(1), { cwd: work, encoding: "utf8" });
+		if (proc.status !== 0) {
+			throw new Error(`host archiver exited ${proc.status}: ${proc.stderr}`);
+		}
+		const out = proc.stdout;
 		const fileLines = out
 			.split("\n")
 			.map((l) => l.trim())
