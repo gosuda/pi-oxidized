@@ -1,8 +1,8 @@
 {
 	"schema": "pi.deps.sbom.v1",
-	"capturedAt": "2026-10-01",
-	"captureHead": "6188be832b7bb2ce83bda32293d4a07908e58c8e",
-	"contentSha256": "a25ae60e9d4256f2059a0e23027b4e7e07ea499da89ac56746dc21132c295745",
+	"capturedAt": "2026-12-24",
+	"captureHead": "e276e1a460f41c209db2b2bcae458ed7d69f9214",
+	"contentSha256": "a3726864cef1bdc0fcaa169b7ded925a8a7b347d4a5335b53e5d5972b72a6788",
 	"content": {
 		"rust": {
 			"toolchainChannel": "1.98.0",
@@ -2746,7 +2746,7 @@
 				},
 				{
 					"name": "serde",
-					"version": "1.0.229",
+					"version": "1.0.230",
 					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": true,
@@ -2762,7 +2762,7 @@
 				},
 				{
 					"name": "serde_core",
-					"version": "1.0.229",
+					"version": "1.0.230",
 					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": false,
@@ -2770,7 +2770,7 @@
 				},
 				{
 					"name": "serde_derive",
-					"version": "1.0.229",
+					"version": "1.0.230",
 					"license": "MIT OR Apache-2.0",
 					"source": "registry",
 					"direct": false,
