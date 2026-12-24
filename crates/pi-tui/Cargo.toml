@@ -27,7 +27,7 @@ tokio-util = { version = "=0.7.19", default-features = false, features = ["rt"] 
 unicode-width = "=0.2.2"
 avt = { version = "=0.18.0", optional = true }
 portable-pty = { version = "=0.9.0", optional = true }
-serde_json = { version = "=1.0.151", optional = true }
+serde_json = { version = "=1.0.157", optional = true }
 sha2 = { version = "=0.11.0", optional = true }
 pi-bench-alloc = { version = "=0.1.0", path = "../../bench/pi-bench-alloc", optional = true }
 
@@ -39,7 +39,7 @@ avt = "=0.18.0"
 insta = "=1.48.0"
 portable-pty = "=0.9.0"
 proptest = "=1.11.0"
-serde_json = "=1.0.151"
+serde_json = "=1.0.157"
 tempfile = "=3.27.0"
 
 [[bin]]
@@ -89,7 +89,7 @@ path = "src/bin/pi_tui_raw_record_fixture.rs"
 
 [target.'cfg(windows)'.dependencies]
 crossterm_winapi = { version = "=0.9.1", default-features = false }
-serde_json = { version = "=1.0.151" }
+serde_json = { version = "=1.0.157" }
 
 [target.'cfg(windows)'.dev-dependencies]
 crossterm_winapi = { version = "=0.9.1", default-features = false }

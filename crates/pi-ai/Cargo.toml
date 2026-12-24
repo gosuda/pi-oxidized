@@ -21,7 +21,7 @@ reqwest = { version = "=0.13.4", default-features = false, features = ["json", "
 serde = { version = "=1.0.230", features = ["derive", "rc"] }
 google-cloud-auth = "=1.16.0"
 same-file = "=1.0.6"
-serde_json = "=1.0.151"
+serde_json = "=1.0.157"
 sha2 = { version = "=0.11.0", default-features = false }
 tempfile = "=3.27.0"
 thiserror = "=2.0.20"

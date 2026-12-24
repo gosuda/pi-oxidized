@@ -350,7 +350,7 @@ describe("SBOM content structure", () => {
 			"jiff@0.2.35",
 			"schemars@1.2.2",
 			"serde@1.0.230",
-			"serde_json@1.0.151",
+			"serde_json@1.0.157",
 			"thiserror@2.0.20",
 			"tokio-util@0.7.19",
 			"aws-config@1.11.0",
