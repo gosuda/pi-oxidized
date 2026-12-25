@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { stripBunAvxDiagnostic } from "./bun-diagnostic.ts";
 import {
 	loadMapLedgerInputs,
 	parseExecutionMap,
@@ -424,6 +425,6 @@ describe("full orchestration (MAP-4)", () => {
 		const stderr = new TextDecoder().decode(result.stderr);
 		expect(result.exitCode).toBe(0);
 		expect(stdout).toContain("GATES_OK");
-		expect(stderr).toBe("");
+		expect(stripBunAvxDiagnostic(stderr)).toBe("");
 	});
 });
