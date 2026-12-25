@@ -1383,8 +1383,20 @@ impl ModelRuntime {
         }
 
         // Update the snapshot: preserve existing entries for non-target
-        // providers, overlay the new results for target providers.
+        // providers, overlay the new results for target providers. The map and
+        // snapshot locks use the same order as every other publication path.
         {
+            let maps = lock(&self.inner.provider_models);
+            let mut all = Vec::new();
+            for models in maps.values() {
+                all.extend(models.iter().cloned());
+            }
+            all.sort_by(|left, right| {
+                left.provider
+                    .cmp(&right.provider)
+                    .then_with(|| left.id.cmp(&right.id))
+            });
+
             let mut snapshot = lock(&self.inner.snapshot);
             for provider_id in target_ids {
                 snapshot.auth.insert(
@@ -1398,20 +1410,6 @@ impl ModelRuntime {
             for provider_id in &stored {
                 snapshot.stored_providers.insert(provider_id.clone());
             }
-            // Recompute available from all models + configured providers.
-            let all = {
-                let maps = lock(&self.inner.provider_models);
-                let mut all = Vec::new();
-                for models in maps.values() {
-                    all.extend(models.iter().cloned());
-                }
-                all.sort_by(|left, right| {
-                    left.provider
-                        .cmp(&right.provider)
-                        .then_with(|| left.id.cmp(&right.id))
-                });
-                all
-            };
             snapshot.all = all;
             snapshot.available = snapshot
                 .all
@@ -2291,8 +2289,12 @@ impl ModelRuntime {
     }
 
     fn update_model_snapshot_from_maps(&self) {
+        // Keep the model-map guard until the snapshot swap completes. Snapshot
+        // publication then serializes with refresh_availability's full snapshot
+        // replacement in the same lock order.
+        let maps = lock(&self.inner.provider_models);
         let mut all = Vec::new();
-        for models in lock(&self.inner.provider_models).values() {
+        for models in maps.values() {
             all.extend(models.iter().cloned());
         }
         all.sort_by(|left, right| {
@@ -2393,19 +2395,19 @@ impl ModelRuntime {
             });
         }
 
-        let all = {
-            let maps = lock(&self.inner.provider_models);
-            let mut all = Vec::new();
-            for models in maps.values() {
-                all.extend(models.iter().cloned());
-            }
-            all.sort_by(|left, right| {
-                left.provider
-                    .cmp(&right.provider)
-                    .then_with(|| left.id.cmp(&right.id))
-            });
-            all
-        };
+        // Read the model map and replace the snapshot in one nested critical
+        // section. A registration that publishes before this section is read
+        // here; one that publishes after it updates the snapshot afterward.
+        let maps = lock(&self.inner.provider_models);
+        let mut all = Vec::new();
+        for models in maps.values() {
+            all.extend(models.iter().cloned());
+        }
+        all.sort_by(|left, right| {
+            left.provider
+                .cmp(&right.provider)
+                .then_with(|| left.id.cmp(&right.id))
+        });
         let available = all
             .iter()
             .filter(|model| configured.contains(&model.provider))
@@ -3576,10 +3578,11 @@ mod tests {
         });
         let refresh_runtime = runtime.clone();
         let refresh = tokio::spawn(async move {
-            for _ in 0..8 {
+            for revision in 0..8 {
                 refresh_runtime
                     .refresh(ModelsRefreshOptions {
                         allow_network: Some(false),
+                        providers: (revision % 2 == 1).then(|| vec!["acme".to_owned()]),
                         ..ModelsRefreshOptions::default()
                     })
                     .await?;

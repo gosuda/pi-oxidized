@@ -2,6 +2,7 @@ import { afterAll, describe, expect, test } from "bun:test";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { stripBunAvxDiagnostic } from "./bun-diagnostic.ts";
 import { spawnPty, type PtySnapshot } from "./pty.ts";
 import {
 	aggregateKeypressRounds,
@@ -91,7 +92,7 @@ test("does not run the benchmark when performance verification is imported", () 
 		);
 		expect(imported.exitCode).toBe(0);
 		expect(new TextDecoder().decode(imported.stdout)).toBe("");
-		expect(new TextDecoder().decode(imported.stderr)).toBe("");
+		expect(stripBunAvxDiagnostic(new TextDecoder().decode(imported.stderr))).toBe("");
 		expect(readdirSync(sandbox).filter((entry) => entry.startsWith("pi-check9-"))).toEqual([]);
 		const artifactExists = existsSync(PERFORMANCE_ARTIFACT);
 		expect(artifactExists).toBe(artifactBefore !== undefined);
