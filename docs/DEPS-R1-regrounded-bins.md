@@ -72,11 +72,16 @@ both same-major minor steps, both re-binned to (remain in) Bin M with
 re-dated targets. A third member moved on 2026-11-28: `tokio` 1.53.1→1.53.3,
 a same-major patch inside the binned 1.53 line diverted out-of-band by
 RUSTSEC-2026-0386 (remediation commit `3f39dcb`), remaining in Bin M with a
-re-dated target.
+re-dated target. Two further members moved on 2026-12-24: `serde`
+1.0.229→1.0.230 and `serde_json` 1.0.151→1.0.157, both same-major patch steps
+inside their binned lines diverted out-of-band by the December yank/advisory
+records below; both remain in Bin P with re-dated targets. Transitive
+`pin-project-lite` 0.2.17→0.2.19 moved in the same remediation but is not a
+scheduled bin member.
 No member crossed a bin boundary; no member dropped or was added. npm `jiti`
 2.7.0 (direct runtime pin, not a bin member) is already at latest.
 
-## 2. Yank and advisory state (August: zero diversions; November diversion recorded below)
+## 2. Yank and advisory state (August: zero diversions; November and December diversions recorded below)
 
 - **Yanked versions:** none. Every scheduled target version is `yanked = false`
   on crates.io (per-version check, not the crate summary); npm has no yank
@@ -109,6 +114,44 @@ No member crossed a bin boundary; no member dropped or was added. npm `jiti`
   `bun run verify:sbom` (DEPENDENCY_SBOM_OK),
   `bun run verify:dependency-exposure self-check`
   (DEPENDENCY_EXPOSURE_OK); full per-commit evidence in the lane report.
+- **Diversion ledger (December addendum, 2026-12-24):** `serde`
+  1.0.229→1.0.230 diverted out of band because 1.0.229 was yanked
+  (remediation commit `e276e1a`; the equivalent earlier commit
+  `9234ca3` was superseded during the branch rebuild and is not an ancestor
+  of integrated main); `serde_json` 1.0.151→1.0.157 diverted out of band by
+  RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659 (remediation
+  commit `65be497`). Transitive `pin-project-lite` 0.2.17→0.2.19 moved in
+  merge-resolution commit `dd0958b` because 0.2.17/0.2.18 were yanked; it is
+  not a scheduled bin member, but the lockfile input is recorded with the
+  remediation. Verdict ledger rows `| f27ecbd93a71 | 2026-12-24 |
+  crate:serde | S | E1:fail E2:pass E3:fail E4:pass |`,
+  `| f27ecbd93a71 | 2026-12-24 | crate:serde_json | S |
+  E1:fail E2:pass E3:fail E4:pass |`, and `| f27ecbd93a71 | 2026-12-24 |
+  crate:pin-project-lite | S | E1:fail E2:pass E3:fail E4:pass |` with their
+  shared record entry. Because neither parent of `dd0958b` contained
+  pin-project-lite 0.2.19, that merge resolution is itself part of the
+  dependency remediation, not merely a textual conflict resolution.
+- **Out-of-band serde/serde_json/pin-project-lite advisory state
+  (2026-12-24; not part of the August snapshot above):** crates.io marks
+  serde/serde_core/serde_derive 1.0.229 and pin-project-lite 0.2.17/0.2.18
+  yanked; serde 1.0.230 and pin-project-lite 0.2.19 are not yanked. OSV
+  returns zero vulnerabilities for serde 1.0.229/1.0.230 and pin-project-lite
+  0.2.17/0.2.19; it returns the three named advisories for serde_json
+  1.0.151 and zero for 1.0.157. Gates run: `cargo deny check` (advisories,
+  bans, licenses and sources ok), `bun run verify:dependency-exposure
+  self-check` (`DEPENDENCY_EXPOSURE_OK`), `bun run verify:sbom`
+  (`DEPENDENCY_SBOM_OK`), and the workflow lanes. Exact integrated-main run
+  51620241724 on `f27ecbd` passed six of seven build targets and every
+  compatibility lane, but failed `x86_64-apple-darwin` because Bun's Rosetta
+  AVX startup diagnostic polluted strict stderr assertions. Descendant run
+  51629162090 on `8aecd0c` (`f27ecbd` plus only the stderr-isolation harness
+  repair) passed all seven build targets and all compatibility lanes; its
+  performance artifact reports `pass: true` with zero blockers. This is
+  descendant-head evidence, not a claim that the exact-head run was green.
+  Production npm advisory evidence was re-scanned by traversing only the
+  three surfaces' `dependencies` plus transitive
+  `dependencies`/`optionalDependencies` in `bun.lock`: OSV returned zero
+  vulnerabilities for all 31 registry packages in that production closure.
 - The deny.toml tripwire (`unused-ignored-advisory = "deny"`,
   `yanked = "deny"`) re-proves both facts mechanically at every epoch
   post-audit (`cargo deny check`), so this section is re-verified — not
