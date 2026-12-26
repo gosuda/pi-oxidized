@@ -1,10 +1,572 @@
 {
 	"schema": "pi.deps.exposure-reference.v1",
-	"capturedAt": "2026-12-24T15:13:25.816Z",
-	"captureHead": "65be497c3af59dfdf6d347fb76025db21e905a23",
+	"capturedAt": "2026-12-24T15:59:52.145Z",
+	"captureHead": "584da923bfa8eef85cf048a187fb9ae86e8de803",
+	"stagedInputProvenance": {
+		"schema": "pi.deps.staged-inputs.v1",
+		"mode": "staged",
+		"baseHead": "584da923bfa8eef85cf048a187fb9ae86e8de803",
+		"objectFormat": "sha1",
+		"pathspecs": [
+			".cargo/config",
+			".cargo/config.toml",
+			".gitattributes",
+			"Cargo.lock",
+			"Cargo.toml",
+			"bun.lock",
+			"bunfig.toml",
+			"crates/*/Cargo.toml",
+			"package.json",
+			"packages/*/package.json",
+			"packages/*/tsconfig*.json",
+			"packages/extension-host/bun.lock",
+			"packages/extension-host/bunfig.toml",
+			"packages/extension-host/package.json",
+			"packages/extension-host/src",
+			"packages/pi-tui-protocol/package.json",
+			"packages/pi-tui-protocol/src",
+			"rust-toolchain.toml",
+			"scripts/build-extension-host.ts",
+			"scripts/package-release.ts",
+			"scripts/release",
+			"scripts/verification/capture-inputs.ts",
+			"scripts/verification/dependency-exposure.ts",
+			"scripts/verification/vendor-provenance.ts",
+			"vendor/crossterm-0.29.0/.cargo_vcs_info.json",
+			"vendor/crossterm-0.29.0/Cargo.lock",
+			"vendor/crossterm-0.29.0/Cargo.toml",
+			"vendor/crossterm-0.29.0/Cargo.toml.orig",
+			"vendor/crossterm-0.29.0/LICENSE",
+			"vendor/crossterm-0.29.0/VENDORED.txt",
+			"vendor/crossterm-0.29.0/build.rs",
+			"vendor/crossterm-0.29.0/src/**"
+		],
+		"entries": [
+			{
+				"path": ".gitattributes",
+				"mode": "100644",
+				"blob": "eb96df24e9085424e37e7b373b597b2c076ce236"
+			},
+			{
+				"path": "Cargo.lock",
+				"mode": "100644",
+				"blob": "21c86198be3823f10a19cc1ad9ec8aa3992d7ffc"
+			},
+			{
+				"path": "Cargo.toml",
+				"mode": "100644",
+				"blob": "c0e6de4d99ab5107a1da12f519ac5c9ad8c8ea52"
+			},
+			{
+				"path": "bun.lock",
+				"mode": "100644",
+				"blob": "f4e14fd3ecaac2ce19914b2c3ae6cc0044676590"
+			},
+			{
+				"path": "crates/pi-agent/Cargo.toml",
+				"mode": "100644",
+				"blob": "598965d79eb3240f2feeb4130c84b10b84753905"
+			},
+			{
+				"path": "crates/pi-ai/Cargo.toml",
+				"mode": "100644",
+				"blob": "69d6ba3016fdbdcd896184e966281770c1692f40"
+			},
+			{
+				"path": "crates/pi-ext/Cargo.toml",
+				"mode": "100644",
+				"blob": "71776315c5b4c1a12d7751ea8f7ed9d4726ea7a8"
+			},
+			{
+				"path": "crates/pi-tui/Cargo.toml",
+				"mode": "100644",
+				"blob": "bf724e91a64b85617db02634f6f1cdfb7be1c280"
+			},
+			{
+				"path": "crates/pi/Cargo.toml",
+				"mode": "100644",
+				"blob": "be90f90d88f52a1e92a84d8523c899d54375d3c6"
+			},
+			{
+				"path": "package.json",
+				"mode": "100644",
+				"blob": "fb13e61d1e73a3939974609322284ed61c80ebba"
+			},
+			{
+				"path": "packages/extension-host/bun.lock",
+				"mode": "100644",
+				"blob": "b46196e205c09ae40368b158f7e8f06528bf153d"
+			},
+			{
+				"path": "packages/extension-host/package.json",
+				"mode": "100644",
+				"blob": "d97681a6ead1092e221e4157dbc8bb7980dd2bb2"
+			},
+			{
+				"path": "packages/extension-host/src/assistant-delta.ts",
+				"mode": "100644",
+				"blob": "18be527099d3ee1ca3bdd8c7b3648cf101e96ebc"
+			},
+			{
+				"path": "packages/extension-host/src/facet-host.ts",
+				"mode": "100644",
+				"blob": "0f7c358f8dffa4298a252836e68db4a9cfa26cce"
+			},
+			{
+				"path": "packages/extension-host/src/host.ts",
+				"mode": "100644",
+				"blob": "006054387acebc438ac2ea75d789062df3988220"
+			},
+			{
+				"path": "packages/extension-host/src/index.ts",
+				"mode": "100644",
+				"blob": "48294fe20266f8b3e531294a765921f77229ea53"
+			},
+			{
+				"path": "packages/extension-host/src/lean-api.ts",
+				"mode": "100644",
+				"blob": "f5e1ab977eb121b8068c50d4f9133a280684cdab"
+			},
+			{
+				"path": "packages/extension-host/src/lean-runner.ts",
+				"mode": "100644",
+				"blob": "512d5d7d50790e6f6b068eae19056276967a26a8"
+			},
+			{
+				"path": "packages/extension-host/src/main.ts",
+				"mode": "100644",
+				"blob": "3c21ac6bf707eb45c6168b7f15c4e2eb2c370799"
+			},
+			{
+				"path": "packages/extension-host/src/protocol.ts",
+				"mode": "100644",
+				"blob": "2cbfaf47363fc737610165497913a1c013fe5e3f"
+			},
+			{
+				"path": "packages/extension-host/src/refs.d.ts",
+				"mode": "100644",
+				"blob": "8c743b3e9716f134c297f5320c33d73272207590"
+			},
+			{
+				"path": "packages/extension-host/src/sanitize.ts",
+				"mode": "100644",
+				"blob": "700b0b53f714234eb38ea7d2eaa7a23960e7f5ff"
+			},
+			{
+				"path": "packages/extension-host/src/version.ts",
+				"mode": "100644",
+				"blob": "ea95c233fe1a0a8311e03da17cf370ded399c75d"
+			},
+			{
+				"path": "packages/extension-host/src/virtual-modules.ts",
+				"mode": "100644",
+				"blob": "b98d32845ecd0912dfe6c2b37bb51083221f79b6"
+			},
+			{
+				"path": "packages/extension-host/src/wire-validators.ts",
+				"mode": "100644",
+				"blob": "f5c6c6cc769be27d7ec3f473f0748cd904ead3dd"
+			},
+			{
+				"path": "packages/extension-host/tsconfig.build.json",
+				"mode": "100644",
+				"blob": "60e04bcbeea03a4ec0d7bcecd6a7217c80cd949d"
+			},
+			{
+				"path": "packages/extension-host/tsconfig.check.json",
+				"mode": "100644",
+				"blob": "9d525d2916d2a7b6aac8ca5163949dbec5dd85ed"
+			},
+			{
+				"path": "packages/extension-host/tsconfig.json",
+				"mode": "100644",
+				"blob": "8b7ab60547f323ffcf2ffb65f360204351ad8c51"
+			},
+			{
+				"path": "packages/pi-tui-protocol/package.json",
+				"mode": "100644",
+				"blob": "d660aa05561e638bcbdf89d4ed5b1c9141db3aab"
+			},
+			{
+				"path": "packages/pi-tui-protocol/src/client.ts",
+				"mode": "100644",
+				"blob": "d46d7c4b45dfdd8e5977fe940ac872c5459f1238"
+			},
+			{
+				"path": "packages/pi-tui-protocol/src/codec.ts",
+				"mode": "100644",
+				"blob": "52dcc637695308190faee93be19fe1e1aaf58cc2"
+			},
+			{
+				"path": "packages/pi-tui-protocol/src/index.ts",
+				"mode": "100644",
+				"blob": "9d104b83345311147d40b67d185beebf0c95a983"
+			},
+			{
+				"path": "packages/pi-tui-protocol/src/types.ts",
+				"mode": "100644",
+				"blob": "2505429606c3ae4a67e3319c944ff61d520d6d05"
+			},
+			{
+				"path": "packages/pi-tui-protocol/tsconfig.build.json",
+				"mode": "100644",
+				"blob": "25d7b7a981e05b59b3a66a6fa7b5b67b34eed721"
+			},
+			{
+				"path": "packages/pi-tui-protocol/tsconfig.json",
+				"mode": "100644",
+				"blob": "e51812f02f47469a41af6a5e6adacb2bf8a32e25"
+			},
+			{
+				"path": "rust-toolchain.toml",
+				"mode": "100644",
+				"blob": "aa20bc990d6f843fffb559d502c73c74132111d0"
+			},
+			{
+				"path": "scripts/build-extension-host.ts",
+				"mode": "100755",
+				"blob": "6701e744d80695c5b1d17ea45efdcbcac1d8633e"
+			},
+			{
+				"path": "scripts/package-release.ts",
+				"mode": "100755",
+				"blob": "7f2ef4209a4335f0b14afa0ac210cb82c60c542a"
+			},
+			{
+				"path": "scripts/release/archive.ts",
+				"mode": "100644",
+				"blob": "513d371633906a18fcc4cdc273ab5e7915a0063a"
+			},
+			{
+				"path": "scripts/release/args.ts",
+				"mode": "100644",
+				"blob": "10343039f83a58824cfa3352f9807bfc09b8784b"
+			},
+			{
+				"path": "scripts/release/host.ts",
+				"mode": "100644",
+				"blob": "dac0b818ec800fa7bb424ccf6713ecdfa6008937"
+			},
+			{
+				"path": "scripts/release/runner.ts",
+				"mode": "100644",
+				"blob": "9a95af7925570591de2cda6cde0d256942c0cdea"
+			},
+			{
+				"path": "scripts/release/runtime.ts",
+				"mode": "100644",
+				"blob": "1c81245fc7bbfb83b4699d9fb4aceaa6ebef8254"
+			},
+			{
+				"path": "scripts/release/stage.ts",
+				"mode": "100644",
+				"blob": "715f83e0ffb1ab3f282ac37917fc91198bd1e8a6"
+			},
+			{
+				"path": "scripts/release/targets.ts",
+				"mode": "100644",
+				"blob": "6cd0c5fdc5858f64767653c07d44a7afcd848089"
+			},
+			{
+				"path": "scripts/release/verify.ts",
+				"mode": "100755",
+				"blob": "e63f9a1d4b2ee2004e53d90ef497b3a7179da1d6"
+			},
+			{
+				"path": "scripts/verification/capture-inputs.ts",
+				"mode": "100755",
+				"blob": "520ddf11c7a206c0a4daf3b798c7dc9c804fc6c6"
+			},
+			{
+				"path": "scripts/verification/dependency-exposure.ts",
+				"mode": "100755",
+				"blob": "ec9b9e237e237d247e7712014e80ea484e949896"
+			},
+			{
+				"path": "scripts/verification/vendor-provenance.ts",
+				"mode": "100644",
+				"blob": "7ddf2b6ba7f1c74ccfba7891d69ae429c831003c"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/.cargo_vcs_info.json",
+				"mode": "100644",
+				"blob": "a421cb9dbe09d2052e12bc77903f2aba495fee31"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/Cargo.lock",
+				"mode": "100644",
+				"blob": "841d58f82bf68a40bf0c2eb535353ede165610fa"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/Cargo.toml",
+				"mode": "100644",
+				"blob": "8eaf70543ef9775a234d34ba0feae422ea8c2a84"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/Cargo.toml.orig",
+				"mode": "100644",
+				"blob": "41c3797dd9ebdc751273ee5d0554f58d76b7e9d0"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/LICENSE",
+				"mode": "100644",
+				"blob": "8b02a7fcef9fa4f7b7c5782e85ac25de76643235"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/VENDORED.txt",
+				"mode": "100644",
+				"blob": "0539fa5dd9067be278123be80dd4a5d610e6e627"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/ansi_support.rs",
+				"mode": "100644",
+				"blob": "fc2f6f14473bbac5a29ef5337889be6e7b60a483"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/clipboard.rs",
+				"mode": "100644",
+				"blob": "75913112d71d128febbea1e928e9419f47c0757f"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/command.rs",
+				"mode": "100644",
+				"blob": "0a04fc5fbc6308c9021fd7356369eac4d59597f8"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/cursor.rs",
+				"mode": "100644",
+				"blob": "24796dc4506c43c80a7b2cf5e48ccf3134b6add5"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/cursor/sys.rs",
+				"mode": "100644",
+				"blob": "1623740a74bf4e40987338542ce64e0352b5b4a9"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/cursor/sys/unix.rs",
+				"mode": "100644",
+				"blob": "473421207ecf8442d410b556276189c645a77459"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/cursor/sys/windows.rs",
+				"mode": "100644",
+				"blob": "575346d48826a3fd02988847c1e471a2bcfeb869"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event.rs",
+				"mode": "100644",
+				"blob": "77fae44679868ee2dd99107fe4c112ef8b0314bf"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/filter.rs",
+				"mode": "100644",
+				"blob": "cd7abce2b995c808449f573715ec2800fdd403b3"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/read.rs",
+				"mode": "100644",
+				"blob": "64c1f4d8775b246a48fe04100814388d5bc73069"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/reply.rs",
+				"mode": "100644",
+				"blob": "0673cdf8a78cb83e8acc9b5812b8642008dcd5b3"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/source.rs",
+				"mode": "100644",
+				"blob": "0a26dd3ebebb96903de34d603570fec7cfddedd3"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/source/unix.rs",
+				"mode": "100644",
+				"blob": "3e36b62f5d2343666934626a60018da0b9a83ecf"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/source/unix/mio.rs",
+				"mode": "100644",
+				"blob": "6da85251f3cc8d5d80525c5619aa5de494c53700"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/source/unix/parser.rs",
+				"mode": "100644",
+				"blob": "a46a525ba07b37f11f91b6123c482a6bd0aa7de7"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/source/unix/tty.rs",
+				"mode": "100644",
+				"blob": "5f73a6c001458ce0efacd807e746c13c864703ef"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/source/windows.rs",
+				"mode": "100644",
+				"blob": "fa40cc5027773d0e2f825ac955237d1ae289debf"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/stream.rs",
+				"mode": "100644",
+				"blob": "54c552a1e21b326ee7816b5e4ed1be80661b30dc"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/sys.rs",
+				"mode": "100644",
+				"blob": "bd79307351ad9e3179df7371d7ac56524b0c696f"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/sys/unix.rs",
+				"mode": "100644",
+				"blob": "2106ca0cc5bf09073efc4da7fc148372c2005e44"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/sys/unix/parse.rs",
+				"mode": "100644",
+				"blob": "38d99d2b70cb3dddc982eee28fc0e6924913bbec"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/sys/unix/waker.rs",
+				"mode": "100644",
+				"blob": "1c55f3b801ae307ca8e1b6231f6a9005d1664e86"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/sys/unix/waker/mio.rs",
+				"mode": "100644",
+				"blob": "025db73d27b576138036a7ea5b58a9c3d28008ee"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/sys/unix/waker/tty.rs",
+				"mode": "100644",
+				"blob": "8fda30b64f442e043bf7116c5e860d6e3a8d2d36"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/sys/windows.rs",
+				"mode": "100644",
+				"blob": "d405ae821818ffbbda04e7a09d9ca977c2477680"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/sys/windows/parse.rs",
+				"mode": "100644",
+				"blob": "97677ecf6fce2ee5a78d29ec060c343d1d9637dd"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/sys/windows/poll.rs",
+				"mode": "100644",
+				"blob": "84d9bf76bb4e5fde6d9991061a3656f51dea2549"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/sys/windows/waker.rs",
+				"mode": "100644",
+				"blob": "9ec582bf4b06e1a31c14e0c488c856e600c3b7fa"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/event/timeout.rs",
+				"mode": "100644",
+				"blob": "f266d28dcc907f7bf27d6a9fe4899c89bbe6a3b6"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/lib.rs",
+				"mode": "100644",
+				"blob": "96818291d72fe1b5e5a29e769a58308206d49a19"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/macros.rs",
+				"mode": "100644",
+				"blob": "47ded98594abcd396d684948655472f268cc52a0"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/style.rs",
+				"mode": "100644",
+				"blob": "034b54ad69e4d6482f8c13c0615c411b688a8e67"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/style/attributes.rs",
+				"mode": "100644",
+				"blob": "83dea3edc5586dcb784be3891a2f339d1d808625"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/style/content_style.rs",
+				"mode": "100644",
+				"blob": "6e99bb6665a2cfde27a9134a88987559b7dbdd6d"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/style/styled_content.rs",
+				"mode": "100644",
+				"blob": "39ebe0dbef8d1f1b5f6f0ede7085453b5a0c9aa4"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/style/stylize.rs",
+				"mode": "100644",
+				"blob": "fcb12da5c4265fece31e991ec3bed3d6dca7735d"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/style/sys.rs",
+				"mode": "100644",
+				"blob": "5a5427620ee0e1c39db943259d9a27fc2373ca7f"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/style/sys/windows.rs",
+				"mode": "100644",
+				"blob": "f5e48b77db12f414308d5e00942c104809f85bbb"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/style/types.rs",
+				"mode": "100644",
+				"blob": "7cd7d6eec7e99750f601d6e1be98aaa559634759"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/style/types/attribute.rs",
+				"mode": "100644",
+				"blob": "d2f57f607a788d5560018ea85177461d94b927ec"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/style/types/color.rs",
+				"mode": "100644",
+				"blob": "00d50a65649c10e3736157e0338ebd49185c118d"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/style/types/colored.rs",
+				"mode": "100644",
+				"blob": "47f35666895f6875c43743f07df5c037b0f03129"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/style/types/colors.rs",
+				"mode": "100644",
+				"blob": "0b4afbf0cc43f73d76521e6073295cf9a303f6cd"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/terminal.rs",
+				"mode": "100644",
+				"blob": "3aebc1f8ef1f52595d636d65c5b20cc0e4b37dc5"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/terminal/sys.rs",
+				"mode": "100644",
+				"blob": "9dde47d0e98e42ba18bb68ff4331e848ec105581"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/terminal/sys/file_descriptor.rs",
+				"mode": "100644",
+				"blob": "baff266c67cbd0e90f3a3d7ad2c0bc9ecdee124f"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/terminal/sys/unix.rs",
+				"mode": "100644",
+				"blob": "252ecd7681c7fc2d0f961d356799623ab7092e58"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/terminal/sys/windows.rs",
+				"mode": "100644",
+				"blob": "cd71fab8c239a388d40693953ae4375f24003890"
+			},
+			{
+				"path": "vendor/crossterm-0.29.0/src/tty.rs",
+				"mode": "100644",
+				"blob": "5a710b4abd4f2a106f52b1054eac8ca469d53367"
+			}
+		]
+	},
 	"metafile": {
-		"projectionPath": "metafile-projection.f8b21c03872b970908f92269d5b2741b286333cdddd67dfe198f697cfca5b647.json",
-		"sha256": "f8b21c03872b970908f92269d5b2741b286333cdddd67dfe198f697cfca5b647",
+		"projectionPath": "metafile-projection.d913445dc0aeeba5a541e6d65a8c3f834a4b46e11bc21608e077406c6506432b.json",
+		"sha256": "d913445dc0aeeba5a541e6d65a8c3f834a4b46e11bc21608e077406c6506432b",
 		"entry": "./src/main.ts",
 		"hostDirRel": "packages/extension-host",
 		"argv": [
@@ -20,11 +582,11 @@
 			"<exposure-capture-staging>/pi-extension-host",
 			"--metafile=<exposure-capture-staging>/metafile.json"
 		],
-		"metafileSha256": "9e96458b4df40f498dc73cebf23aa1a9dc86b3aae6b6002c3b4b7176f36e26da"
+		"metafileSha256": "1c189e39ccca8ac103a01ca794832b957adcd6b9d1bb8c3167ac574891560100"
 	},
 	"cargo": {
-		"projectionPath": "cargo-graph-projection.578bd3d9f1d42e399c005a74508ee758504b086cd1edf80f845e80d68c82765a.json",
-		"sha256": "578bd3d9f1d42e399c005a74508ee758504b086cd1edf80f845e80d68c82765a",
+		"projectionPath": "cargo-graph-projection.d1a0b959e6890d1647c9cd2ed144cb298c435441345e42dbd515f7bf05a2d970.json",
+		"sha256": "d1a0b959e6890d1647c9cd2ed144cb298c435441345e42dbd515f7bf05a2d970",
 		"argv": [
 			"metadata",
 			"--format-version",
@@ -93,7 +655,7 @@
 	"cargoFiles": [
 		{
 			"path": "Cargo.lock",
-			"sha256": "d8dd70331770a4ceecca764e4dc70a2a60cfbf3e2d3f4248af96173cd1b0b581"
+			"sha256": "bfdb06c91341ea8f8853426b9482d0d3799bb39b7d81e13c219062c0a4034845"
 		},
 		{
 			"path": "Cargo.toml",
@@ -101,23 +663,23 @@
 		},
 		{
 			"path": "crates/pi-agent/Cargo.toml",
-			"sha256": "2c23e935f9133254835a6ee13d9ef39cc086bee69595385e3618b9249bd2f4b4"
+			"sha256": "b60b1aa49415944bf4612b793701e8dcc96713ffe4ad225e174849b8c8604dad"
 		},
 		{
 			"path": "crates/pi-ai/Cargo.toml",
-			"sha256": "0ab9edbffe2b90e0ec4134ea3f9847ea2101c3fe930030a7ddf69000ef931eab"
+			"sha256": "5a37e3b44c79d713019cb7b05551197a4b835c334464f5116656d5454ae0e173"
 		},
 		{
 			"path": "crates/pi-ext/Cargo.toml",
-			"sha256": "9eccf0e63033a3f64523db5a23281d8bc65397db44612265fa4912f69e49650e"
+			"sha256": "4e3bffbc3c0b4a223bf3b0112b88d4bdd7e2de1648bf4c3bd617c4a309cd5f5c"
 		},
 		{
 			"path": "crates/pi-tui/Cargo.toml",
-			"sha256": "d5054f0d157cc7e1749043cf0c00f6ad3c5e94c0b7d4ddf02d46e0c0434fcc3c"
+			"sha256": "fdf80bb4897366765c2024330d164c8035f71271cbe7e38eb7ff5b200166a47d"
 		},
 		{
 			"path": "crates/pi/Cargo.toml",
-			"sha256": "328ed616585defde4452c8c76b50726bcbe3b0edc0ca82808bdb85a36585a004"
+			"sha256": "80697aebd3d0bdc006991d60ec8284a86ce0fe441c0f467827e5855340929261"
 		}
 	],
 	"vendorFiles": [
